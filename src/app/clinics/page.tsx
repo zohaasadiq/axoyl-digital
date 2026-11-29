@@ -10,15 +10,12 @@ import CookieBanner from "@/components/CookieBanner";
 import QuoteModal from "@/components/QuoteModal";
 import RowTestimonialsSection from "@/components/RowTestimonialsSection";
 import WhereWeWorkMapSection from "@/components/WhereWeWorkMapSection";
+import MediaGallery from "@/components/MediaGallery";
 import {
   Sparkles,
   ChevronDown,
   CheckCircle2,
-  Calendar,
-  Layers,
-  Activity,
   HeartPulse,
-  Sparkle,
   Dumbbell,
   Stethoscope,
   Smile,
@@ -31,14 +28,12 @@ import {
   Users,
   UserCheck,
   Send,
-  Play,
 } from "lucide-react";
 
 export default function ClinicsPage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [modalMode, setModalMode] = useState<"quote" | "audit">("quote");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [activeVisual, setActiveVisual] = useState(0);
 
   // Private portfolio form modal state
   const [isPortfolioModalOpen, setIsPortfolioModalOpen] = useState(false);
@@ -374,75 +369,7 @@ export default function ClinicsPage() {
       <section className="py-20 sm:py-24 bg-white border-b border-[#D7C3B1]/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Media Gallery: thumbnail list + main viewer */}
-          <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 sm:gap-6 mb-12">
-            {/* Thumbnail list */}
-            <div className="order-2 lg:order-1 flex lg:flex-col gap-3 overflow-x-auto lg:overflow-x-visible lg:h-[560px] lg:overflow-y-auto rounded-3xl border border-[#D7C3B1] bg-[#FAF6F0] p-3 shadow-sm">
-              {CLINIC_VISUALS.map((item, idx) => {
-                const isActive = idx === activeVisual;
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveVisual(idx)}
-                    className={`group relative shrink-0 w-24 h-24 lg:w-full lg:h-auto lg:aspect-square rounded-xl overflow-hidden border-2 bg-[#140202] transition-all ${
-                      isActive ? "border-[#520000]" : "border-transparent hover:border-[#D7C3B1]"
-                    }`}
-                  >
-                    {item.type === "video" ? (
-                      <>
-                        <video
-                          src={item.src}
-                          muted
-                          playsInline
-                          preload="metadata"
-                          className="w-full h-full object-cover"
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                          <Play className="w-4 h-4 text-white fill-white" />
-                        </div>
-                      </>
-                    ) : (
-                      <Image src={item.src} alt={item.title} fill sizes="192px" className="object-cover" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Main viewer */}
-            <div className="order-1 lg:order-2 relative lg:h-[560px] rounded-3xl bg-[#140202] border border-[#D7C3B1] overflow-hidden">
-              <div className="relative aspect-[4/5] sm:aspect-video lg:h-full lg:aspect-auto w-full h-full bg-[#140202] flex items-center justify-center overflow-hidden">
-                {CLINIC_VISUALS[activeVisual].type === "video" ? (
-                  <video
-                    key={CLINIC_VISUALS[activeVisual].src}
-                    src={CLINIC_VISUALS[activeVisual].src}
-                    controls
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="w-full h-full object-contain"
-                  />
-                ) : (
-                  <>
-                    <Image
-                      src={CLINIC_VISUALS[activeVisual].src}
-                      alt=""
-                      fill
-                      aria-hidden="true"
-                      className="object-cover filter blur-md opacity-30 pointer-events-none"
-                    />
-                    <Image
-                      src={CLINIC_VISUALS[activeVisual].src}
-                      alt={CLINIC_VISUALS[activeVisual].title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 60vw"
-                      className="object-contain relative z-10 p-4"
-                    />
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
+          <MediaGallery items={CLINIC_VISUALS} className="mb-12" />
 
           {/* Callout Box Under Grid */}
           <div className="rounded-3xl bg-[#FAF6F0] border border-[#D7C3B1] p-8 text-center max-w-2xl mx-auto">
