@@ -23,7 +23,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 interface ServiceDetail {
-  number: string;
+  slug: string;
   title: string;
   tagline: string;
   description: string[];
@@ -34,7 +34,7 @@ interface ServiceDetail {
 
 const SERVICES: ServiceDetail[] = [
   {
-    number: "01",
+    slug: "social-media-management",
     title: "Social Media Management",
     tagline: "Your brand deserves more than just another post on the feed.",
     description: [
@@ -61,7 +61,7 @@ const SERVICES: ServiceDetail[] = [
     icon: Smartphone,
   },
   {
-    number: "02",
+    slug: "branding-designing",
     title: "Branding & Designing",
     tagline: "Give your brand a look people recognise and a personality they remember.",
     description: [
@@ -85,7 +85,7 @@ const SERVICES: ServiceDetail[] = [
     icon: Palette,
   },
   {
-    number: "03",
+    slug: "video-editing",
     title: "Video Editing",
     tagline: "Less scrolling past. More stopping to watch.",
     description: [
@@ -109,7 +109,7 @@ const SERVICES: ServiceDetail[] = [
     icon: Clapperboard,
   },
   {
-    number: "04",
+    slug: "paid-ads",
     title: "Paid Ads",
     tagline: "Creative campaigns. Smarter targeting. Real business goals.",
     description: [
@@ -134,7 +134,7 @@ const SERVICES: ServiceDetail[] = [
     icon: Target,
   },
   {
-    number: "05",
+    slug: "pr-influencer-marketing",
     title: "PR & Influencer Marketing",
     tagline: "The right people talking about your brand can change everything.",
     description: [
@@ -158,7 +158,7 @@ const SERVICES: ServiceDetail[] = [
     icon: Users,
   },
   {
-    number: "06",
+    slug: "personal-branding",
     title: "Personal Branding",
     tagline: "Your name is a brand. Let's make it count.",
     description: [
@@ -185,7 +185,7 @@ const SERVICES: ServiceDetail[] = [
     icon: UserRound,
   },
   {
-    number: "07",
+    slug: "email-marketing",
     title: "Email Marketing",
     tagline: "Your audience is already there. Let's give them a reason to stay connected.",
     description: [
@@ -294,16 +294,14 @@ export default function ServicesPage() {
           const Icon = service.icon;
           return (
             <div
-              key={service.number}
-              className={`border-b border-[#D7C3B1]/60 ${idx % 2 === 1 ? "bg-[#F4ECE3]" : "bg-[#FAF6F0]"}`}
+              key={service.slug}
+              id={service.slug}
+              className={`scroll-mt-24 border-b border-[#D7C3B1]/60 ${idx % 2 === 1 ? "bg-[#F4ECE3]" : "bg-[#FAF6F0]"}`}
             >
               <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
                 <div className="flex items-center gap-4 mb-5">
                   <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#520000] shrink-0">
                     <Icon className="w-5 h-5 text-[#FAF6F0]" />
-                  </span>
-                  <span className="text-xs font-bold tracking-widest text-[#520000]">
-                    {service.number}
                   </span>
                 </div>
 

@@ -2,47 +2,58 @@
 
 import React from "react";
 import Link from "next/link";
-import { Megaphone, Palette, Clapperboard, Target, Users, UserRound, Mail } from "lucide-react";
+import { Smartphone, Palette, Clapperboard, Target, Users, UserRound, Mail } from "lucide-react";
 
 interface HomeServicesProps {
   onOpenQuote: (service?: string) => void;
 }
 
-const FLAGSHIP = { title: "Social Media Management", icon: Megaphone };
-
 const SERVICES = [
   {
+    title: "Social Media Management",
+    slug: "social-media-management",
+    icon: Smartphone,
+    description:
+      "We turn your social presence into a brand people want to follow. From strategy and content to community management, we make every post count.",
+  },
+  {
     title: "Branding & Designing",
+    slug: "branding-designing",
     icon: Palette,
     description:
       "We make brands look as good as their ideas. From visual identities to creative designs, we build visuals that stick.",
   },
   {
     title: "Video Editing",
+    slug: "video-editing",
     icon: Clapperboard,
     description:
       "We turn raw footage into scroll-stopping content. Every cut, frame, and transition has a purpose.",
   },
   {
     title: "Paid Ads",
+    slug: "paid-ads",
     icon: Target,
     description:
       "We put your brand in front of the right people. Smarter targeting, better reach, and campaigns built to convert.",
   },
   {
     title: "PR & Influencer Marketing",
+    slug: "pr-influencer-marketing",
     icon: Users,
     description:
       "We get people talking about your brand. From creator collaborations to strategic PR, we turn visibility into influence.",
   },
   {
     title: "Personal Branding",
+    slug: "personal-branding",
     icon: UserRound,
     description:
       "Your name deserves its own spotlight. We help you build your digital identity, find your voice, and become a brand people remember.",
   },
   {
     title: "Email Marketing",
+    slug: "email-marketing",
     icon: Mail,
     description:
       "We make every inbox interaction count. From engaging campaigns to smart email strategies, we turn subscribers into customers.",
@@ -57,21 +68,11 @@ export default function HomeServicesSection({}: HomeServicesProps) {
           What we do.
         </h2>
 
-        {/* Flagship service */}
-        <div className="w-full flex items-center gap-5 sm:gap-7 rounded-2xl bg-[#520000] px-6 sm:px-10 py-7 sm:py-9 shadow-sm mb-4 sm:mb-6">
-          <span className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white/10 shrink-0">
-            <FLAGSHIP.icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#D7C3B1]" />
-          </span>
-          <span className="font-serif text-2xl sm:text-4xl font-bold text-white">
-            {FLAGSHIP.title}
-          </span>
-        </div>
-
-        {/* Remaining services */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {SERVICES.map((service) => (
-            <div
-              key={service.title}
+            <Link
+              key={service.slug}
+              href={`/services#${service.slug}`}
               className="group rounded-2xl bg-white border border-[#D7C3B1] hover:border-[#520000] p-6 sm:p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
             >
               <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#FAF6F0] border border-[#D7C3B1] group-hover:bg-[#520000] group-hover:border-[#520000] transition-colors mb-5">
@@ -83,7 +84,7 @@ export default function HomeServicesSection({}: HomeServicesProps) {
               <p className="mt-2.5 text-sm text-[#5A4842] leading-relaxed">
                 {service.description}
               </p>
-            </div>
+            </Link>
           ))}
         </div>
 
