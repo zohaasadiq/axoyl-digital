@@ -7,22 +7,9 @@ import { Video, X } from "lucide-react";
 
 type Slide = {
   type: "image" | "video";
-  file: string;
+  src: string;
   caption: string;
 };
-
-const SLIDES: Slide[] = [
-  { type: "image", file: "01-loomi-deliveroo.png", caption: "Loomi" },
-  { type: "image", file: "02-adoro-amalfi.png", caption: "Adoro Amalfi" },
-  { type: "image", file: "03-skinsation-giveaway.png", caption: "Skinsation" },
-  { type: "image", file: "04-northstar-ad.png", caption: "NorthStar Group" },
-  { type: "image", file: "05-toebeansters-new-drop.png", caption: "Toebeansters" },
-  { type: "image", file: "06-zamzam-stats.png", caption: "Zam Zam" },
-  { type: "image", file: "07-skincare-serum.png", caption: "Skincare client" },
-  { type: "video", file: "08-dekco-construction-ad.mp4", caption: "Dekco Construction" },
-  { type: "video", file: "09-flyseekers-ad.mp4", caption: "Fly Seekers" },
-  { type: "video", file: "10-halloween-black-magic-margarita.mp4", caption: "Black Magic Margarita" },
-];
 
 // A continuous fan that rises and dips in a smooth, unbroken wave as the row
 // scrolls — pivoting from the bottom of each card, like a spread hand of
@@ -67,7 +54,7 @@ function FilmstripCard({
     >
       {slide.type === "video" ? (
         <video
-          src={`/images/work-slideshow/${slide.file}`}
+          src={slide.src}
           autoPlay
           muted
           loop
@@ -77,7 +64,7 @@ function FilmstripCard({
         />
       ) : (
         <Image
-          src={`/images/work-slideshow/${slide.file}`}
+          src={slide.src}
           alt={slide.caption}
           fill
           sizes="208px"
@@ -104,23 +91,28 @@ function FilmstripCard({
   );
 }
 
-function WorkFilmstrip({ onOpen }: { onOpen: (slide: Slide) => void }) {
-  const ROW = [...SLIDES, ...SLIDES];
+function WorkFilmstrip({ slides, onOpen }: { slides: Slide[]; onOpen: (slide: Slide) => void }) {
+  if (slides.length === 0) return null;
+
+  const ROW = [...slides, ...slides];
 
   return (
     <div className="relative w-full overflow-hidden pt-2 pb-10 sm:pb-12">
       <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-[#140202] to-transparent z-20 pointer-events-none" />
       <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-[#140202] to-transparent z-20 pointer-events-none" />
 
-      <div className="flex animate-marquee-left items-end gap-3 sm:gap-4">
+      <div
+        className="flex animate-marquee-left items-end gap-3 sm:gap-4"
+        style={{ animationDuration: "120s" }}
+      >
         {ROW.map((slide, idx) => (
           <FilmstripCard
-            key={`${slide.file}-${idx}`}
+            key={`${slide.src}-${idx}`}
             slide={slide}
             onOpen={onOpen}
-            priority={idx < SLIDES.length}
+            priority={idx < slides.length}
             idx={idx}
-            period={SLIDES.length}
+            period={slides.length}
           />
         ))}
       </div>
@@ -161,7 +153,7 @@ function Lightbox({ slide, onClose }: { slide: Slide; onClose: () => void }) {
       >
         {slide.type === "video" ? (
           <video
-            src={`/images/work-slideshow/${slide.file}`}
+            src={slide.src}
             autoPlay
             loop
             controls
@@ -170,7 +162,7 @@ function Lightbox({ slide, onClose }: { slide: Slide; onClose: () => void }) {
           />
         ) : (
           <Image
-            src={`/images/work-slideshow/${slide.file}`}
+            src={slide.src}
             alt={slide.caption}
             fill
             sizes="500px"
@@ -187,7 +179,15 @@ function Lightbox({ slide, onClose }: { slide: Slide; onClose: () => void }) {
 }
 
 export default function Hero() {
+  const [slides, setSlides] = useState<Slide[]>([]);
   const [lightbox, setLightbox] = useState<Slide | null>(null);
+
+  useEffect(() => {
+    fetch("/api/hero-slides")
+      .then((res) => res.json())
+      .then((data: Slide[]) => setSlides(data))
+      .catch(() => setSlides([]));
+  }, []);
 
   return (
     <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden bg-[#140202] text-[#FAF6F0]">
@@ -215,8 +215,9 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Work filmstrip — full-bleed horizontal scroll */}
-      <WorkFilmstrip onOpen={setLightbox} />
+      {/* Work filmstrip — full-bleed horizontal scroll, sourced dynamically
+          from public/images/hero-carousel */}
+      <WorkFilmstrip slides={slides} onOpen={setLightbox} />
 
       {/* Bottom micro-link to full portfolio gallery */}
       <div className="relative text-center mt-10 sm:mt-12">

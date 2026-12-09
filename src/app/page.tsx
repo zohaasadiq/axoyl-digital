@@ -8,6 +8,7 @@ import ClientLogosSection from "@/components/ClientLogosSection";
 import HomeServicesSection from "@/components/HomeServicesSection";
 import RowTestimonialsSection from "@/components/RowTestimonialsSection";
 import WhereWeWorkMapSection from "@/components/WhereWeWorkMapSection";
+import FounderCallSection from "@/components/FounderCallSection";
 import AuditCalloutSection from "@/components/AuditCalloutSection";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -56,6 +57,9 @@ export default function Home() {
 
       {/* Section 8: Map (Global Reach from Pakistan) */}
       <WhereWeWorkMapSection />
+
+      {/* Founder direct booking call-out */}
+      <FounderCallSection onOpenBooking={() => handleOpenQuote("Portfolio Consultation")} />
 
       {/* Free Social Media Audit Callout */}
       <AuditCalloutSection onOpenAudit={handleOpenAudit} />
