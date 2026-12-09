@@ -18,9 +18,9 @@ export default function Footer() {
                 <Image
                   src="/brand/logo-tight-beige.png"
                   alt="Axoyl Digital"
-                  width={180}
-                  height={44}
-                  className="object-contain object-left max-h-11 w-auto"
+                  fill
+                  sizes="176px"
+                  className="object-contain object-left"
                 />
               </div>
             </Link>

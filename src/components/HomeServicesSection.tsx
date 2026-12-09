@@ -21,7 +21,7 @@ const SERVICES = [
 
 export default function HomeServicesSection({}: HomeServicesProps) {
   return (
-    <section className="py-20 sm:py-28 bg-[#FAF6F0] border-t border-[#D7C3B1]/60 text-[#140202]">
+    <section className="py-14 sm:py-20 bg-[#FAF6F0] border-t border-[#D7C3B1]/60 text-[#140202]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#140202] tracking-tight mb-12 sm:mb-16">
           What we do.

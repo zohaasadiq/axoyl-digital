@@ -14,10 +14,10 @@ interface NavbarProps {
 
 const PK_NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Work" },
-  { href: "/case-studies", label: "Case Studies" },
   { href: "/services", label: "Services" },
-  { href: "/about", label: "About" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/case-studies", label: "Case Studies" },
+  { href: "/about", label: "Our Story" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -66,14 +66,14 @@ export default function Navbar({ onOpenQuote, onOpenAudit }: NavbarProps) {
       >
         {/* Brand Logo */}
         <Link href={homeHref} className="flex items-center group py-0.5">
-          <div className="relative h-10 sm:h-11 w-44 sm:w-52 transition-transform group-hover:scale-105 flex items-center">
+          <div className="relative h-10 sm:h-11 w-44 sm:w-52 transition-transform group-hover:scale-105">
             <Image
               src="/brand/logo-tight-maroon.png"
               alt="Axoyl Digital Logo"
-              width={180}
-              height={44}
+              fill
               priority
-              className="object-contain object-left max-h-11 w-auto"
+              sizes="208px"
+              className="object-contain object-left"
             />
           </div>
         </Link>

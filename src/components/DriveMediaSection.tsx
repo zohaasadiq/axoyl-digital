@@ -17,7 +17,7 @@ export default function DriveMediaSection() {
   const MARQUEE_ITEMS = [...MEDIA_IMAGES, ...MEDIA_IMAGES];
 
   return (
-    <section className="py-16 sm:py-20 bg-[#FAF6F0] overflow-hidden">
+    <section className="py-10 sm:py-14 bg-[#FAF6F0] overflow-hidden">
       <div className="relative w-full overflow-hidden">
         <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-r from-[#FAF6F0] to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-32 bg-gradient-to-l from-[#FAF6F0] to-transparent z-10 pointer-events-none" />

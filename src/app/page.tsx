@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useRegion } from "@/context/RegionContext";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import NumbersStrip from "@/components/NumbersStrip";
 import ClientLogosSection from "@/components/ClientLogosSection";
 import HomeServicesSection from "@/components/HomeServicesSection";
 import DriveMediaSection from "@/components/DriveMediaSection";
@@ -53,23 +54,26 @@ export default function Home() {
       {/* 00. Global Navigation: Home · For Clinics · Work · Services · Plans · About · Contact */}
       <Navbar onOpenQuote={handleOpenQuote} onOpenAudit={handleOpenAudit} />
 
-      {/* HeroSection: Identity statement, stats ledger, and founder call */}
-      <Hero onOpenBooking={() => handleOpenQuote("20-minute consultation call")} />
+      {/* HeroSection: Identity statement and work filmstrip */}
+      <Hero />
 
-      {/* Section 2: Map (Global Reach from Pakistan) */}
-      <WhereWeWorkMapSection />
+      {/* Section 3: Stats ledger */}
+      <NumbersStrip />
 
-      {/* Section 3: Trusted by Brands */}
+      {/* Section 4: Trusted by Brands */}
       <ClientLogosSection />
 
-      {/* Section 4: Services (Social Media Management, Branding & Designing, Video Editing, Paid Ads, PR & Influencer Marketing, Personal Branding, Email Marketing) */}
+      {/* Section 5: Services (Social Media Management, Branding & Designing, Video Editing, Paid Ads, PR & Influencer Marketing, Personal Branding, Email Marketing) */}
       <HomeServicesSection onOpenQuote={handleOpenQuote} />
 
-      {/* Section 5: Best pictures and videos from drive */}
+      {/* Section 6: Best pictures and videos from drive */}
       <DriveMediaSection />
 
-      {/* Section 6: Testimonial total 6 in row form */}
+      {/* Section 7: Testimonial total 6 in row form */}
       <RowTestimonialsSection />
+
+      {/* Section 8: Map (Global Reach from Pakistan) */}
+      <WhereWeWorkMapSection />
 
       {/* Free Social Media Audit Callout */}
       <AuditCalloutSection onOpenAudit={handleOpenAudit} />

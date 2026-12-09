@@ -10,7 +10,7 @@ export default function RowTestimonialsSection() {
   const marqueeItems = [...testimonials, ...testimonials];
 
   return (
-    <section id="testimonials-row" className="py-20 sm:py-28 bg-[#FAF6F0] border-t border-[#D7C3B1]/60 text-[#140202] overflow-hidden">
+    <section id="testimonials-row" className="py-14 sm:py-20 bg-[#FAF6F0] border-t border-[#D7C3B1]/60 text-[#140202] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16">
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#140202] tracking-tight">

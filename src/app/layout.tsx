@@ -48,8 +48,11 @@ export default async function RootLayout({
     regionCookie === "PK" || regionCookie === "INTL" ? regionCookie : null;
 
   return (
-    <html lang="en" className={`${inter.variable} ${cormorant.variable} scroll-smooth`}>
-      <body className="bg-[#FAF6F0] text-[#140202] antialiased selection:bg-[#520000] selection:text-white">
+    <html lang="en" className={`${inter.variable} ${cormorant.variable} scroll-smooth`} suppressHydrationWarning>
+      <body
+        className="bg-[#FAF6F0] text-[#140202] antialiased selection:bg-[#520000] selection:text-white"
+        suppressHydrationWarning
+      >
         <RegionProvider initialRegion={initialRegion}>
           {children}
           <RegionPrompt />

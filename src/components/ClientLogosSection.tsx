@@ -31,7 +31,7 @@ export default function ClientLogosSection() {
   const MARQUEE_ITEMS = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
 
   return (
-    <section className="py-20 sm:py-24 bg-[#FAF6F0] text-[#140202] overflow-hidden border-b border-[#D7C3B1]/60">
+    <section className="py-12 sm:py-16 bg-[#FAF6F0] text-[#140202] overflow-hidden border-b border-[#D7C3B1]/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#140202] mb-12">
           Trusted by Brands

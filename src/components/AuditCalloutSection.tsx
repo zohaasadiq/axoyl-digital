@@ -52,7 +52,7 @@ export function AuditCalloutCard({ onOpenAudit }: AuditCalloutProps) {
 
 export default function AuditCalloutSection({ onOpenAudit }: AuditCalloutProps) {
   return (
-    <section className="py-16 sm:py-20 bg-[#FAF6F0] text-[#140202]">
+    <section className="py-12 sm:py-16 bg-[#FAF6F0] text-[#140202]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AuditCalloutCard onOpenAudit={onOpenAudit} />
       </div>

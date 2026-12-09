@@ -378,36 +378,6 @@ export default function QuoteModal({
                 </div>
               </div>
 
-              {/* Brand & Handle */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#140202] block mb-1">
-                    Brand Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Skinsation"
-                    value={brand}
-                    onChange={(e) => setBrand(e.target.value)}
-                    className="w-full bg-[#FAF6F0] border border-[#D7C3B1] rounded-xl px-3.5 py-2.5 text-xs text-[#140202] focus:outline-none focus:border-[#520000]"
-                  />
-                </div>
-                <div>
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#140202] block mb-1">
-                    Instagram Handle or Website *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="@yourbrand or brand.com"
-                    value={handle}
-                    onChange={(e) => setHandle(e.target.value)}
-                    className="w-full bg-[#FAF6F0] border border-[#D7C3B1] rounded-xl px-3.5 py-2.5 text-xs text-[#140202] focus:outline-none focus:border-[#520000]"
-                  />
-                </div>
-              </div>
-
               <div className="pt-2">
                 <button
                   type="submit"
@@ -430,8 +400,7 @@ export default function QuoteModal({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] text-[#5A4842] pt-1">
-                <span>Submissions routed to hello@axoyldigital.com</span>
+              <div className="flex items-center justify-end text-[11px] text-[#5A4842] pt-1">
                 <span className="font-semibold text-[#520000]">Reply within 24h</span>
               </div>
             </form>
