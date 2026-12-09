@@ -41,11 +41,11 @@ export default function PortfolioShowcase() {
         <div className="lg:grid lg:grid-cols-[300px_1fr] lg:gap-16">
           {/* Sticky intro column */}
           <div className="lg:sticky lg:top-32 lg:self-start mb-12 lg:mb-0">
-            <h1 className="font-display tracking-tight leading-[1.1]">
-              <span className="block font-bold text-5xl sm:text-6xl text-[#140202]">
+            <h1 className="font-display tracking-tight leading-[1.15]">
+              <span className="block font-bold text-3xl sm:text-4xl text-[#140202]">
                 Proof over promises.
               </span>
-              <span className="block font-light text-4xl sm:text-5xl text-[#520000] mt-1">
+              <span className="block font-light text-2xl sm:text-3xl text-[#520000] mt-1">
                 Brands we&apos;ve grown.
               </span>
             </h1>

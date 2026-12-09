@@ -34,9 +34,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-cormorant)", "Georgia", "serif"],
+        serif: ["var(--font-fraunces)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-cormorant)", "TAN Pearl", "Cormorant Garamond", "serif"],
+        display: ["var(--font-fraunces)", "Fraunces", "Georgia", "serif"],
       },
       animation: {
         "marquee-left": "marquee-left 35s linear infinite",

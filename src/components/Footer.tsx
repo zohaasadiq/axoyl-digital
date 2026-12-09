@@ -9,7 +9,7 @@ import { EXACT_CONTACT } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#120202] text-[#FAF6F0] pt-16 pb-10 border-t border-[#D7C3B1]/20">
+    <footer className="bg-[#520000] text-[#FAF6F0] pt-16 pb-10 border-t border-[#D7C3B1]/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-10 border-b border-[#FAF6F0]/10">
           <div className="max-w-sm">

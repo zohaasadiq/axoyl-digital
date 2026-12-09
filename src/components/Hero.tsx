@@ -133,20 +133,20 @@ function HeroCarousel({ slides, onOpen }: { slides: Slide[]; onOpen: (slide: Sli
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Ghost polaroids, real photos peeking out from under the active card, tilted left */}
-      <div className="absolute inset-0 bg-[#FAF6F0] rounded-sm shadow-lg p-3 pb-6 translate-x-[-52px] translate-y-[22px] rotate-[-16deg] -z-20">
+      {/* Ghost polaroids, real photos fanned symmetrically under the upright active card */}
+      <div className="absolute inset-0 bg-[#FAF6F0] rounded-sm shadow-lg p-3 pb-6 translate-x-[-40px] translate-y-[18px] rotate-[-12deg] -z-20">
         <div className="relative w-full h-full rounded-[2px] overflow-hidden bg-[#0A0101]">
           <Image src={behind2.src} alt="" fill sizes="300px" className="object-cover" />
         </div>
       </div>
-      <div className="absolute inset-0 bg-[#FAF6F0] rounded-sm shadow-lg p-3 pb-6 translate-x-[-28px] translate-y-[12px] rotate-[-9deg] -z-10">
+      <div className="absolute inset-0 bg-[#FAF6F0] rounded-sm shadow-lg p-3 pb-6 translate-x-[40px] translate-y-[18px] rotate-[12deg] -z-10">
         <div className="relative w-full h-full rounded-[2px] overflow-hidden bg-[#0A0101]">
           <Image src={behind1.src} alt="" fill sizes="300px" className="object-cover" />
         </div>
       </div>
 
-      {/* Main polaroid */}
-      <div className="relative bg-[#FAF6F0] rounded-sm shadow-2xl p-3 pb-6 rotate-1">
+      {/* Main polaroid, upright and centered */}
+      <div className="relative bg-[#FAF6F0] rounded-sm shadow-2xl p-3 pb-6">
         <div className="relative aspect-[440/547]">
           <div className="absolute inset-0 rounded-[2px] overflow-hidden bg-[#0A0101]">
             {current.type === "video" ? (
@@ -281,7 +281,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pt-0 lg:pb-0 lg:h-screen lg:flex lg:items-center overflow-hidden bg-[#140202] text-[#FAF6F0]">
+    <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pt-0 lg:pb-0 lg:h-screen lg:flex lg:items-center overflow-hidden bg-gradient-to-br from-[#6B0A0A] via-[#520000] to-[#2A0202] text-[#FAF6F0]">
       {/* Cartographer's grid — a quiet textural backdrop */}
       <div
         className="absolute inset-0 opacity-[0.05] pointer-events-none"

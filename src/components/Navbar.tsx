@@ -76,7 +76,7 @@ export default function Navbar({ onOpenQuote, onOpenAudit }: NavbarProps) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-xs font-bold uppercase tracking-wider transition-colors relative py-1 ${
+                className={`text-sm font-bold uppercase tracking-wider transition-colors relative py-1 ${
                   isActive
                     ? "text-[#520000]"
                     : "text-[#140202]/80 hover:text-[#520000]"
