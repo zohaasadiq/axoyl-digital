@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Video, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 
 type Slide = {
   type: "image" | "video";
@@ -11,111 +11,202 @@ type Slide = {
   caption: string;
 };
 
-// A continuous fan that rises and dips in a smooth, unbroken wave as the row
-// scrolls — pivoting from the bottom of each card, like a spread hand of
-// cards in motion. Using one full period across the unique set means the
-// wave lines up perfectly where the duplicated row loops, so the marquee
-// (the same technique as the "Trusted by Brands" strip) never shows a seam.
-const FAN_MAX_ROTATE = 15; // degrees at the wave's peak
-
-function fanTransform(idx: number, period: number) {
-  const curve = Math.sin((idx / period) * Math.PI * 2);
-  const rotate = curve * FAN_MAX_ROTATE;
-  const zIndex = Math.round((1 - Math.abs(curve)) * 10);
-  return { rotate, zIndex };
+// Brand/folder key derived from the filename, e.g. "er-3.jpeg" -> "er".
+function brandKeyOf(src: string): string {
+  const filename = src.split("/").pop() ?? "";
+  const base = filename.replace(/\.[^.]+$/, "");
+  return base.replace(/[-_]\d+$/, "").toLowerCase();
 }
 
-function FilmstripCard({
-  slide,
-  onOpen,
-  priority,
-  idx,
-  period,
-}: {
-  slide: Slide;
-  onOpen: (slide: Slide) => void;
-  priority?: boolean;
-  idx: number;
-  period: number;
-}) {
-  const { rotate, zIndex } = fanTransform(idx, period);
-
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen(slide)}
-      aria-label={`View ${slide.caption}`}
-      style={{
-        transform: `rotate(${rotate}deg)`,
-        transformOrigin: "bottom center",
-        zIndex,
-      }}
-      className="relative w-32 h-44 sm:w-40 sm:h-52 lg:w-44 lg:h-56 rounded-2xl overflow-hidden bg-[#0A0101] shrink-0 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.5)] transition-[filter] duration-300 hover:brightness-110 cursor-pointer text-left"
-    >
-      {slide.type === "video" ? (
-        <video
-          src={slide.src}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-        />
-      ) : (
-        <Image
-          src={slide.src}
-          alt={slide.caption}
-          fill
-          sizes="208px"
-          priority={priority}
-          className="object-cover"
-        />
-      )}
-
-      {/* Media type badge */}
-      <div className="absolute top-2.5 right-2.5 z-10 w-6 h-6 rounded-full bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center">
-        {slide.type === "video" ? (
-          <Video className="w-3 h-3 text-white" />
-        ) : (
-          <span className="w-1.5 h-1.5 rounded-full bg-white" />
-        )}
-      </div>
-
-      <div className="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-black/80 to-transparent px-3 py-3">
-        <p className="text-white text-[11px] sm:text-xs font-semibold tracking-wide truncate">
-          {slide.caption}
-        </p>
-      </div>
-    </button>
-  );
+// Picks the next slide (cyclically from startIndex) whose brand isn't in
+// usedBrands and whose index isn't in usedIndices, falling back to any unused
+// slide if every remaining one shares a used brand.
+function pickDifferentBrandSlide(
+  slides: Slide[],
+  startIndex: number,
+  usedIndices: Set<number>,
+  usedBrands: Set<string>
+): { index: number; slide: Slide } {
+  for (let offset = 1; offset <= slides.length; offset++) {
+    const idx = (startIndex + offset) % slides.length;
+    if (usedIndices.has(idx)) continue;
+    if (!usedBrands.has(brandKeyOf(slides[idx].src))) {
+      return { index: idx, slide: slides[idx] };
+    }
+  }
+  for (let offset = 1; offset <= slides.length; offset++) {
+    const idx = (startIndex + offset) % slides.length;
+    if (!usedIndices.has(idx)) return { index: idx, slide: slides[idx] };
+  }
+  return { index: startIndex, slide: slides[startIndex] };
 }
 
-function WorkFilmstrip({ slides, onOpen }: { slides: Slide[]; onOpen: (slide: Slide) => void }) {
+function shuffleArray<T>(arr: T[]): T[] {
+  const out = [...arr];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+// Shuffles slides so that stepping through them in order never lands on the
+// same brand folder twice in a row, including the wrap from last back to
+// first. Uses a greedy "most remaining items, excluding the last-used brand"
+// placement, which guarantees no adjacent duplicates as long as no single
+// brand holds more than half the slides (always true here with 9+ brands).
+function shuffleNoAdjacentBrands(slides: Slide[]): Slide[] {
+  if (slides.length < 2) return [...slides];
+
+  const groups = new Map<string, Slide[]>();
+  for (const slide of slides) {
+    const key = brandKeyOf(slide.src);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push(slide);
+  }
+
+  let entries = shuffleArray(Array.from(groups.entries())).map(([key, items]) => ({
+    key,
+    items: shuffleArray(items),
+  }));
+
+  const result: Slide[] = [];
+  let lastKey: string | null = null;
+  while (result.length < slides.length) {
+    entries = entries.filter((e) => e.items.length > 0);
+    entries.sort((a, b) => b.items.length - a.items.length);
+    const chosen = entries.find((e) => e.key !== lastKey) ?? entries[0];
+    result.push(chosen.items.pop()!);
+    lastKey = chosen.key;
+  }
+
+  // Greedy placement guarantees no linear adjacent duplicates, but the wrap
+  // (last -> first) can still clash; fix that one seam with a safe swap.
+  const n = result.length;
+  if (brandKeyOf(result[0].src) === brandKeyOf(result[n - 1].src)) {
+    const lastBrand = brandKeyOf(result[n - 1].src);
+    for (let i = 1; i < n - 1; i++) {
+      const a = brandKeyOf(result[i].src);
+      if (a === lastBrand) continue;
+      const prevA = brandKeyOf(result[i - 1].src);
+      const nextA = brandKeyOf(result[i + 1].src);
+      const prevLast = brandKeyOf(result[n - 2].src);
+      if (lastBrand !== prevA && lastBrand !== nextA && a !== prevLast) {
+        [result[i], result[n - 1]] = [result[n - 1], result[i]];
+        break;
+      }
+    }
+  }
+
+  return result;
+}
+
+function HeroCarousel({ slides, onOpen }: { slides: Slide[]; onOpen: (slide: Slide) => void }) {
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (slides.length < 2 || paused) return;
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % slides.length);
+    }, 750);
+    return () => clearInterval(timer);
+  }, [slides.length, paused]);
+
   if (slides.length === 0) return null;
 
-  const ROW = [...slides, ...slides];
+  const current = slides[index];
+  const usedIndices = new Set([index]);
+  const usedBrands = new Set([brandKeyOf(current.src)]);
+  const pick1 = pickDifferentBrandSlide(slides, index, usedIndices, usedBrands);
+  usedIndices.add(pick1.index);
+  usedBrands.add(brandKeyOf(pick1.slide.src));
+  const pick2 = pickDifferentBrandSlide(slides, index, usedIndices, usedBrands);
+  const behind1 = pick1.slide;
+  const behind2 = pick2.slide;
+  const goPrev = () => setIndex((i) => (i - 1 + slides.length) % slides.length);
+  const goNext = () => setIndex((i) => (i + 1) % slides.length);
 
   return (
-    <div className="relative w-full overflow-hidden pt-2 pb-10 sm:pb-12">
-      <div className="absolute left-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-r from-[#140202] to-transparent z-20 pointer-events-none" />
-      <div className="absolute right-0 top-0 bottom-0 w-10 sm:w-20 bg-gradient-to-l from-[#140202] to-transparent z-20 pointer-events-none" />
-
-      <div
-        className="flex animate-marquee-left items-end gap-3 sm:gap-4"
-        style={{ animationDuration: "120s" }}
-      >
-        {ROW.map((slide, idx) => (
-          <FilmstripCard
-            key={`${slide.src}-${idx}`}
-            slide={slide}
-            onOpen={onOpen}
-            priority={idx < slides.length}
-            idx={idx}
-            period={slides.length}
-          />
-        ))}
+    <div
+      className="relative z-0 w-full max-w-[300px] mx-auto lg:mx-8"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Ghost polaroids, real photos peeking out from under the active card, tilted left */}
+      <div className="absolute inset-0 bg-[#FAF6F0] rounded-sm shadow-lg p-3 pb-6 translate-x-[-52px] translate-y-[22px] rotate-[-16deg] -z-20">
+        <div className="relative w-full h-full rounded-[2px] overflow-hidden bg-[#0A0101]">
+          <Image src={behind2.src} alt="" fill sizes="300px" className="object-cover" />
+        </div>
       </div>
+      <div className="absolute inset-0 bg-[#FAF6F0] rounded-sm shadow-lg p-3 pb-6 translate-x-[-28px] translate-y-[12px] rotate-[-9deg] -z-10">
+        <div className="relative w-full h-full rounded-[2px] overflow-hidden bg-[#0A0101]">
+          <Image src={behind1.src} alt="" fill sizes="300px" className="object-cover" />
+        </div>
+      </div>
+
+      {/* Main polaroid */}
+      <div className="relative bg-[#FAF6F0] rounded-sm shadow-2xl p-3 pb-6 rotate-1">
+        <div className="relative aspect-[440/547]">
+          <div className="absolute inset-0 rounded-[2px] overflow-hidden bg-[#0A0101]">
+            {current.type === "video" ? (
+              <video
+                key={current.src}
+                src={current.src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            ) : (
+              <Image
+                key={current.src}
+                src={current.src}
+                alt={current.caption}
+                fill
+                sizes="(max-width: 1024px) 384px, 400px"
+                priority
+                className="object-cover"
+              />
+            )}
+
+            {/* Expand button */}
+            <button
+              type="button"
+              onClick={() => onOpen(current)}
+              aria-label="View full size"
+              className="absolute top-3 right-3 z-10 w-8 h-8 rounded-lg bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#140202] hover:bg-white transition-colors shadow-md"
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Prev/next arrows, straddling the photo's own edges */}
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 w-11 h-11 rounded-full bg-[#FAF6F0] text-[#140202] flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-20 w-11 h-11 rounded-full bg-[#FAF6F0] text-[#140202] flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Caption, handwritten-style beneath the photo */}
+        <p className="mt-3 text-center font-display italic text-[#140202] text-sm sm:text-base">
+          {current.caption}
+        </p>
+      </div>
+
     </div>
   );
 }
@@ -185,12 +276,12 @@ export default function Hero() {
   useEffect(() => {
     fetch("/api/hero-slides")
       .then((res) => res.json())
-      .then((data: Slide[]) => setSlides(data))
+      .then((data: Slide[]) => setSlides(shuffleNoAdjacentBrands(data)))
       .catch(() => setSlides([]));
   }, []);
 
   return (
-    <section className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden bg-[#140202] text-[#FAF6F0]">
+    <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pt-0 lg:pb-0 lg:h-screen lg:flex lg:items-center overflow-hidden bg-[#140202] text-[#FAF6F0]">
       {/* Cartographer's grid — a quiet textural backdrop */}
       <div
         className="absolute inset-0 opacity-[0.05] pointer-events-none"
@@ -201,35 +292,37 @@ export default function Hero() {
       />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#520000]/30 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Identity statement — centered */}
-        <div className="max-w-3xl mx-auto mb-14 sm:mb-16 text-center animate-fade-in">
-          <h1 className="font-display leading-[1.05] tracking-tight">
-            <span className="block font-bold text-6xl sm:text-7xl lg:text-[84px] text-[#FAF6F0]">
-              Social Media
-            </span>
-            <span className="block font-light text-4xl sm:text-5xl lg:text-[56px] text-[#D7C3B1]">
-              Marketing Agency
-            </span>
-          </h1>
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 lg:pt-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+          {/* Identity statement */}
+          <div className="text-center lg:text-left animate-fade-in">
+            <h1 className="font-display leading-[1.05] tracking-tight">
+              <span className="block font-bold text-6xl sm:text-7xl lg:text-[72px] text-[#FAF6F0]">
+                Social Media
+              </span>
+              <span className="block font-light text-4xl sm:text-5xl lg:text-[48px] text-[#D7C3B1]">
+                Marketing Agency
+              </span>
+            </h1>
+          </div>
+
+          {/* Single-slide carousel — sourced dynamically from
+              public/images/hero-carousel */}
+          <HeroCarousel slides={slides} onOpen={setLightbox} />
         </div>
-      </div>
 
-      {/* Work filmstrip — full-bleed horizontal scroll, sourced dynamically
-          from public/images/hero-carousel */}
-      <WorkFilmstrip slides={slides} onOpen={setLightbox} />
-
-      {/* Bottom micro-link to full portfolio gallery */}
-      <div className="relative text-center mt-10 sm:mt-12">
-        <p className="text-xs text-[#D7C3B1]/80">
-          Want to see more?{" "}
-          <Link
-            href="/portfolio"
-            className="font-bold text-[#FAF6F0] underline underline-offset-4 hover:text-white transition-colors ml-1"
-          >
-            View our full work →
-          </Link>
-        </p>
+        {/* Bottom micro-link to full portfolio gallery */}
+        <div className="text-center mt-16 sm:mt-20">
+          <p className="text-xs text-[#D7C3B1]/80">
+            Want to see more?{" "}
+            <Link
+              href="/portfolio"
+              className="font-bold text-[#FAF6F0] underline underline-offset-4 hover:text-white transition-colors ml-1"
+            >
+              View our full work →
+            </Link>
+          </p>
+        </div>
       </div>
 
       {lightbox && <Lightbox slide={lightbox} onClose={() => setLightbox(null)} />}

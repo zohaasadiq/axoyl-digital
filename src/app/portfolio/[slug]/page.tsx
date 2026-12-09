@@ -78,10 +78,12 @@ export default function CaseStudyPage() {
   const study = CLIENT_CASE_STUDIES[index];
   const nextStudy = CLIENT_CASE_STUDIES[(index + 1) % CLIENT_CASE_STUDIES.length];
 
-  const heroImage = study.images[0];
+  // Use a different image than the portfolio listing's cover photo (images[0])
+  // so the detail page doesn't repeat the same shot as its own hero.
+  const heroImage = study.images.length > 1 ? study.images[1] : study.images[0];
   const galleryItems: GalleryItem[] = [
     ...(study.video ? [{ type: "video" as const, src: study.video }] : []),
-    ...study.images.slice(1).map((src) => ({ type: "image" as const, src })),
+    ...study.images.filter((src) => src !== heroImage).map((src) => ({ type: "image" as const, src })),
   ].slice(0, 6);
 
   const handleOpenQuote = () => {
