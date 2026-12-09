@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import CookieBanner from "@/components/CookieBanner";
 import QuoteModal from "@/components/QuoteModal";
-import MediaGallery, { MediaGalleryItem } from "@/components/MediaGallery";
+import PortfolioShowcase from "@/components/PortfolioShowcase";
 import {
   Sparkles,
   Mail,
@@ -14,30 +14,6 @@ import {
   X,
   Send,
 } from "lucide-react";
-import { CLIENT_CASE_STUDIES } from "@/lib/data";
-
-const PORTFOLIO_VISUALS: MediaGalleryItem[] = CLIENT_CASE_STUDIES.flatMap((study) => {
-  const items: MediaGalleryItem[] = [];
-  if (study.video) {
-    items.push({
-      type: "video",
-      src: study.video,
-      title: `${study.name} Reel`,
-      subtitle: study.tagline,
-      brand: study.name,
-    });
-  }
-  study.images.forEach((src, idx) => {
-    items.push({
-      type: "image",
-      src,
-      title: `${study.name} Visual ${idx + 1}`,
-      subtitle: study.tagline,
-      brand: study.name,
-    });
-  });
-  return items;
-});
 
 export default function PortfolioPage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
@@ -72,20 +48,15 @@ export default function PortfolioPage() {
         }}
       />
 
-      {/* Main Work Gallery Section */}
-      <section className="pt-28 sm:pt-36 pb-20 sm:pb-28 bg-white">
+      {/* Portfolio grid: sticky intro + client case study cards */}
+      <div className="pt-20 sm:pt-24">
+        <PortfolioShowcase />
+      </div>
+
+      {/* Lead Magnet Box: Full Confidential Portfolio by Email */}
+      <section className="pb-20 sm:pb-28 bg-[#FAF6F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <h1 className="font-display text-4xl sm:text-6xl font-medium leading-[1.05] tracking-tight text-[#140202]">
-              Our Work<span className="text-[#520000]">.</span>
-            </h1>
-          </div>
-
-          {/* Media Gallery: thumbnail list + main viewer */}
-          <MediaGallery items={PORTFOLIO_VISUALS} className="mb-12" />
-
-          {/* Lead Magnet Box: Full Confidential Portfolio by Email */}
-          <div className="mt-20 rounded-3xl bg-[#520000] text-white p-8 sm:p-14 text-center max-w-4xl mx-auto shadow-2xl relative overflow-hidden">
+          <div className="rounded-3xl bg-[#520000] text-white p-8 sm:p-14 text-center max-w-4xl mx-auto shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
               <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#D7C3B1] block mb-3">

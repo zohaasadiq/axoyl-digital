@@ -77,14 +77,14 @@ export default function ClientShowcase() {
         </div>
 
         {/* Trifid-style Massive Editorial Headline */}
-        <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-medium text-[#140202] uppercase tracking-tight max-w-3xl mx-auto leading-none">
+        <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold text-[#140202] tracking-tight max-w-3xl mx-auto leading-none">
           Brands that{" "}
-          <span className="italic font-serif font-normal text-[#520000] relative inline-block">
+          <span className="italic font-normal text-[#520000] relative inline-block">
             trust us
           </span>
           <span className="text-[#520000]">.</span>
         </h2>
-        <p className="mt-4 text-base text-[#3D261E] max-w-2xl mx-auto font-light leading-relaxed">
+        <p className="mt-4 text-base text-[#5A4842] max-w-2xl mx-auto font-light leading-relaxed">
           From luxury US catering powerhouses and UK aesthetic clinics to clean skincare brands, explore the partners growing through Axoyl Digital.
         </p>
       </div>

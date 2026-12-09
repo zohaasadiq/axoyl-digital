@@ -34,7 +34,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-cinzel)", "Playfair Display", "Georgia", "serif"],
+        serif: ["var(--font-cormorant)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
         display: ["var(--font-cormorant)", "TAN Pearl", "Cormorant Garamond", "serif"],
       },

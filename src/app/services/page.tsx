@@ -5,33 +5,42 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import QuoteModal from "@/components/QuoteModal";
 import {
-  Share2,
+  Smartphone,
   Video,
-  Flame,
   Users,
   Megaphone,
   BarChart3,
   Building2,
   UserCheck,
+  Palette,
+  MessageCircle,
+  Clapperboard,
+  Target,
+  UserRound,
+  Mail,
 } from "lucide-react";
 import { WE_DEAL_IN, UNMATCHED_SOLUTIONS, EXACT_CONTACT } from "@/lib/data";
 
+const UNMATCHED_SOLUTIONS_ICONS = [Palette, Clapperboard, Target, Users, UserRound, Mail];
+
+const ICON_CLASS = "w-6 h-6 text-[#D7C3B1] group-hover:text-white transition-colors";
+
 const SERVICE_ICONS: Record<string, React.ReactNode> = {
-  smm: <Share2 className="w-6 h-6 text-[#520000]" />,
-  "content-creation": <Video className="w-6 h-6 text-[#520000]" />,
-  campaigns: <Flame className="w-6 h-6 text-[#520000]" />,
-  engagement: <Users className="w-6 h-6 text-[#520000]" />,
-  influencer: <Megaphone className="w-6 h-6 text-[#520000]" />,
-  analytics: <BarChart3 className="w-6 h-6 text-[#520000]" />,
-  "corporate-branding": <Building2 className="w-6 h-6 text-[#520000]" />,
-  "personal-branding": <UserCheck className="w-6 h-6 text-[#520000]" />,
+  smm: <Smartphone className={ICON_CLASS} />,
+  "content-creation": <Video className={ICON_CLASS} />,
+  campaigns: <Megaphone className={ICON_CLASS} />,
+  engagement: <MessageCircle className={ICON_CLASS} />,
+  influencer: <Users className={ICON_CLASS} />,
+  analytics: <BarChart3 className={ICON_CLASS} />,
+  "corporate-branding": <Building2 className={ICON_CLASS} />,
+  "personal-branding": <UserCheck className={ICON_CLASS} />,
 };
 
 const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "smm",
     number: "01",
-    title: "SOCIAL MEDIA MANAGEMENT (SMM)",
+    title: "Social Media Management (SMM)",
     tier: "PRIMARY FLAGSHIP",
     desc: "Our core primary specialty. Complete end-to-end management of your social presence across Instagram, TikTok, and LinkedIn so your brand stays in the feed and at the forefront of the conversation.",
     deliverables: [
@@ -45,7 +54,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "content-creation",
     number: "02",
-    title: "CONTENT CREATION",
+    title: "Content Creation",
     tier: "PRIMARY SPECIALTY",
     desc: "Scroll-stopping short-form reels, high-aesthetic carousels, and visual storytelling engineered with viral hooks to maximize organic non-follower reach and watch-time retention.",
     deliverables: [
@@ -59,7 +68,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "campaigns",
     number: "03",
-    title: "SOCIAL MEDIA CAMPAIGNS",
+    title: "Social Media Campaigns",
     tier: "PRIMARY SPECIALTY",
     desc: "Strategic viral campaign rollouts engineered around product drops, seasonal milestones, and brand announcements that convert casual viewers into paying advocates.",
     deliverables: [
@@ -73,7 +82,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "engagement",
     number: "04",
-    title: "AUDIENCE ENGAGEMENT",
+    title: "Audience Engagement",
     tier: "PRIMARY SPECIALTY",
     desc: "Proactive community management that builds loyal brand advocates. We turn comment sections and DMs into authentic relationship pipelines.",
     deliverables: [
@@ -87,7 +96,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "influencer",
     number: "05",
-    title: "INFLUENCER MARKETING",
+    title: "Influencer Marketing",
     tier: "SECONDARY SOLUTION",
     desc: "Curated creator partnerships across Pakistan, the USA, and UAE. From onboarding to contract management and gifting campaigns.",
     deliverables: [
@@ -101,7 +110,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "analytics",
     number: "06",
-    title: "ANALYTICS AND REPORTING",
+    title: "Analytics and Reporting",
     tier: "SECONDARY SOLUTION",
     desc: "Transparent, data-backed insights. We track real business impact: impressions, reach acceleration, profile visits, and inquiry velocity.",
     deliverables: [
@@ -115,7 +124,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "corporate-branding",
     number: "07",
-    title: "CORPORATE BRANDING",
+    title: "Corporate Branding",
     tier: "SECONDARY SOLUTION",
     desc: "Bespoke brand identity systems that command authority. From luxury typography pairings to feed grids and digital collateral.",
     deliverables: [
@@ -129,7 +138,7 @@ const DETAILED_SERVICES_BREAKDOWN = [
   {
     id: "personal-branding",
     number: "08",
-    title: "PERSONAL BRANDING",
+    title: "Personal Branding",
     tier: "SECONDARY SOLUTION",
     desc: "Executive personal branding for founders, CEOs, and clinic medical directors to establish thought-leadership and attract high-ticket opportunities.",
     deliverables: [
@@ -152,37 +161,35 @@ export default function ServicesPage() {
       {/* Page 02: 4 Pillars Breakdown */}
       <section className="pt-40 sm:pt-48 pb-24 bg-[#F4ECE3] border-b border-[#D7C3B1]/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <span className="text-xs uppercase tracking-widest text-[#520000] font-bold block mb-1">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-xs uppercase tracking-widest text-[#520000] font-bold block mb-2">
               Marketing Solutions
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#140202]">
+            <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#140202] tracking-tight">
               Unmatched Marketing Solutions at Axoyl Digital
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {UNMATCHED_SOLUTIONS.map((sol, idx) => (
-              <div
-                key={idx}
-                className="rounded-3xl bg-white border border-[#D7C3B1] p-7 hover:border-[#520000] shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF6F0] border border-[#D7C3B1] flex items-center justify-center text-[#520000] font-bold mb-5">
-                    0{idx + 1}
-                  </div>
-                  <h3 className="text-xl font-serif font-bold text-[#140202] mb-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {UNMATCHED_SOLUTIONS.map((sol, idx) => {
+              const Icon = UNMATCHED_SOLUTIONS_ICONS[idx];
+              return (
+                <div
+                  key={idx}
+                  className="group rounded-2xl bg-white border border-[#D7C3B1] hover:border-[#520000] p-6 sm:p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
+                >
+                  <span className="flex items-center justify-center w-11 h-11 rounded-full bg-[#FAF6F0] border border-[#D7C3B1] group-hover:bg-[#520000] group-hover:border-[#520000] transition-colors mb-5">
+                    <Icon className="w-5 h-5 text-[#520000] group-hover:text-white transition-colors" />
+                  </span>
+                  <span className="font-serif text-lg sm:text-xl font-bold text-[#140202] leading-snug">
                     {sol.title}
-                  </h3>
-                  <p className="text-xs text-[#5A4842] leading-relaxed font-normal">
+                  </span>
+                  <p className="mt-2.5 text-sm text-[#5A4842] leading-relaxed">
                     {sol.description}
                   </p>
                 </div>
-                <div className="pt-6 mt-6 border-t border-[#D7C3B1]/40 text-[11px] font-bold text-[#520000]">
-                  Axoyl Standard
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -194,10 +201,10 @@ export default function ServicesPage() {
             <span className="text-xs uppercase tracking-widest text-[#520000] font-bold block mb-2">
               Full Scope
             </span>
-            <h2 className="text-4xl sm:text-6xl font-display font-medium text-[#140202] uppercase tracking-tight">
-              WE DEAL IN<span className="text-[#520000]">.</span>
+            <h2 className="text-4xl sm:text-6xl font-display font-bold text-[#140202] tracking-tight">
+              We deal in<span className="text-[#520000]">.</span>
             </h2>
-            <p className="mt-4 text-base text-[#3D261E] font-normal">
+            <p className="mt-4 text-base text-[#5A4842] font-normal">
               We specialize in providing top-tier services to elevate your online presence and brand identity. Explore each service track below:
             </p>
           </div>
@@ -206,15 +213,15 @@ export default function ServicesPage() {
             {DETAILED_SERVICES_BREAKDOWN.map((service) => (
               <div
                 key={service.id}
-                className="group rounded-2xl bg-white border border-[#D7C3B1] hover:border-[#520000] p-6 sm:p-7 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all"
+                className="group rounded-2xl bg-[#520000] hover:bg-[#380000] border border-[#FAF6F0]/10 hover:border-[#D7C3B1]/50 p-6 sm:p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all"
               >
                 <div className="flex items-center justify-between mb-5">
-                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FAF6F0] border border-[#D7C3B1] group-hover:border-[#520000] transition-colors">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FAF6F0]/10 group-hover:bg-[#D7C3B1]/20 transition-colors">
                     {SERVICE_ICONS[service.id]}
                   </span>
                   <span className="text-xs font-bold text-[#D7C3B1]">{service.number}</span>
                 </div>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#140202] leading-snug">
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
                   {service.title}
                 </h3>
               </div>
@@ -230,9 +237,9 @@ export default function ServicesPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-[#520000] block mb-2">
               Onboarding Velocity
             </span>
-            <h2 className="text-3xl sm:text-5xl font-display font-medium text-[#140202] uppercase tracking-tight">
+            <h2 className="text-3xl sm:text-5xl font-display font-bold text-[#140202] tracking-tight">
               From Discovery to{" "}
-              <span className="italic font-serif font-normal text-[#520000]">Live Feed Publishing</span>.
+              <span className="italic font-normal text-[#520000]">Live Feed Publishing</span>.
             </h2>
           </div>
 

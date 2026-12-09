@@ -22,15 +22,15 @@ export default function InfluencerGrowthPage() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-[#D7C3B1]/40 rounded-full blur-[140px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-medium text-[#140202] uppercase tracking-tight max-w-4xl mx-auto leading-[1.08]">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold text-[#140202] tracking-tight max-w-4xl mx-auto leading-[1.08]">
             Viral Growth &amp;{" "}
-            <span className="italic font-serif font-normal text-[#520000]">
+            <span className="italic font-normal text-[#520000]">
               Influencer Marketing
             </span>
             .
           </h1>
 
-          <p className="mt-5 text-base sm:text-lg text-[#3D261E] max-w-3xl mx-auto font-normal leading-relaxed">
+          <p className="mt-5 text-base sm:text-lg text-[#5A4842] max-w-3xl mx-auto font-normal leading-relaxed">
             From vetted influencer rosters in Pakistan, USA, and UAE to viral video hooks surpassing 147k views and dramatic before/after analytics acceleration.
           </p>
 

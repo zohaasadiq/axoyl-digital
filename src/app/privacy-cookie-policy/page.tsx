@@ -24,7 +24,7 @@ export default function PrivacyCookiePolicyPage() {
             </p>
           </div>
 
-          <div className="space-y-8 text-sm text-[#3D261E] leading-relaxed">
+          <div className="space-y-8 text-sm text-[#5A4842] leading-relaxed">
             <div>
               <h2 className="text-xl font-serif font-bold text-[#140202] mb-2">
                 1. Overview

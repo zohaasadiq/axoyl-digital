@@ -11,12 +11,42 @@ interface HomeServicesProps {
 const FLAGSHIP = { title: "Social Media Management", icon: Megaphone };
 
 const SERVICES = [
-  { title: "Branding & Designing", icon: Palette },
-  { title: "Video Editing", icon: Clapperboard },
-  { title: "Paid Ads", icon: Target },
-  { title: "PR & Influencer Marketing", icon: Users },
-  { title: "Personal Branding", icon: UserRound },
-  { title: "Email Marketing", icon: Mail },
+  {
+    title: "Branding & Designing",
+    icon: Palette,
+    description:
+      "We make brands look as good as their ideas. From visual identities to creative designs, we build visuals that stick.",
+  },
+  {
+    title: "Video Editing",
+    icon: Clapperboard,
+    description:
+      "We turn raw footage into scroll-stopping content. Every cut, frame, and transition has a purpose.",
+  },
+  {
+    title: "Paid Ads",
+    icon: Target,
+    description:
+      "We put your brand in front of the right people. Smarter targeting, better reach, and campaigns built to convert.",
+  },
+  {
+    title: "PR & Influencer Marketing",
+    icon: Users,
+    description:
+      "We get people talking about your brand. From creator collaborations to strategic PR, we turn visibility into influence.",
+  },
+  {
+    title: "Personal Branding",
+    icon: UserRound,
+    description:
+      "Your name deserves its own spotlight. We help you build your digital identity, find your voice, and become a brand people remember.",
+  },
+  {
+    title: "Email Marketing",
+    icon: Mail,
+    description:
+      "We make every inbox interaction count. From engaging campaigns to smart email strategies, we turn subscribers into customers.",
+  },
 ];
 
 export default function HomeServicesSection({}: HomeServicesProps) {
@@ -50,6 +80,9 @@ export default function HomeServicesSection({}: HomeServicesProps) {
               <span className="font-serif text-lg sm:text-xl font-bold text-[#140202] leading-snug">
                 {service.title}
               </span>
+              <p className="mt-2.5 text-sm text-[#5A4842] leading-relaxed">
+                {service.description}
+              </p>
             </div>
           ))}
         </div>

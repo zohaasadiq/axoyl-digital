@@ -17,7 +17,18 @@ import {
   Clock,
   ChevronDown,
   Lock,
+  Eye,
+  Globe2,
+  Target,
 } from "lucide-react";
+import { StatLedger, type MetricProps } from "@/components/NumbersStrip";
+
+const CASE_STUDIES_METRICS: MetricProps[] = [
+  { targetValue: 2, suffix: "M+", label: "Organic views generated", icon: Eye },
+  { targetValue: 8, suffix: "+", label: "Global brand studies", icon: Building2 },
+  { targetValue: 6, label: "Countries served", icon: Globe2 },
+  { targetValue: 100, suffix: "%", label: "Strategy driven", icon: Target },
+];
 
 export default function CaseStudiesPage() {
   const [email, setEmail] = useState("");
@@ -109,7 +120,7 @@ export default function CaseStudiesPage() {
             <span className="italic font-normal text-[#520000]">Case Studies</span> &amp; Data.
           </h1>
 
-          <p className="text-base sm:text-lg text-[#3D261E] max-w-2xl mx-auto font-normal leading-relaxed mb-12">
+          <p className="text-base sm:text-lg text-[#5A4842] max-w-2xl mx-auto font-normal leading-relaxed mb-12">
             Get our complete confidential performance breakdowns, before/after reach growth, client ROAS analytics, and unreleased creative campaigns delivered directly to your inbox.
           </p>
 
@@ -224,7 +235,7 @@ export default function CaseStudiesPage() {
                   Check Your Inbox Shortly!
                 </h3>
 
-                <p className="text-sm sm:text-base text-[#3D261E] leading-relaxed max-w-md mx-auto mb-6">
+                <p className="text-sm sm:text-base text-[#5A4842] leading-relaxed max-w-md mx-auto mb-6">
                   Thank you! The full Axoyl Case Studies document will be sent shortly through email to:
                 </p>
 
@@ -262,34 +273,9 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* Numbers Strip */}
-      <section className="py-12 bg-white border-y border-[#D7C3B1]">
+      <section className="py-16 sm:py-20 bg-[#FAF6F0] text-[#140202]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-[#520000]">2M+</div>
-              <div className="text-xs font-semibold text-[#5A4842] uppercase tracking-wider mt-1">
-                Organic Views Generated
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-[#520000]">8+</div>
-              <div className="text-xs font-semibold text-[#5A4842] uppercase tracking-wider mt-1">
-                Global Brand Studies
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-[#520000]">6</div>
-              <div className="text-xs font-semibold text-[#5A4842] uppercase tracking-wider mt-1">
-                Countries Served
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-serif font-bold text-[#520000]">100%</div>
-              <div className="text-xs font-semibold text-[#5A4842] uppercase tracking-wider mt-1">
-                Strategy Driven
-              </div>
-            </div>
-          </div>
+          <StatLedger metrics={CASE_STUDIES_METRICS} />
         </div>
       </section>
 

@@ -17,7 +17,7 @@ export default function InfluencerSection({ onOpenAudit }: InfluencerSectionProp
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-medium text-[#140202] uppercase tracking-tight">
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold text-[#140202] tracking-tight">
             {INFLUENCER_SECTION.title}
           </h2>
 
@@ -25,7 +25,7 @@ export default function InfluencerSection({ onOpenAudit }: InfluencerSectionProp
             {INFLUENCER_SECTION.subtitle}
           </h3>
 
-          <p className="mt-4 text-base text-[#3D261E] font-normal leading-relaxed">
+          <p className="mt-4 text-base text-[#5A4842] font-normal leading-relaxed">
             &ldquo;{INFLUENCER_SECTION.description}&rdquo;
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function InfluencerSection({ onOpenAudit }: InfluencerSectionProp
                   className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
                     activeSlide === idx
                       ? "bg-[#520000] text-white shadow-sm"
-                      : "bg-[#FAF6F0] text-[#3D261E] border border-[#D7C3B1] hover:border-[#520000]"
+                      : "bg-[#FAF6F0] text-[#5A4842] border border-[#D7C3B1] hover:border-[#520000]"
                   }`}
                 >
                   {label}

@@ -143,7 +143,7 @@ export default function HeroWorldMap() {
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
                   isHovered
                     ? "bg-[#530000] text-white shadow-sm font-bold"
-                    : "bg-white text-[#3D261E] border border-[#D7C3B1] hover:border-[#530000] hover:text-[#530000]"
+                    : "bg-white text-[#5A4842] border border-[#D7C3B1] hover:border-[#530000] hover:text-[#530000]"
                 }`}
               >
                 <span>{dest.flag}</span>

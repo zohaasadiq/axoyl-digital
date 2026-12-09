@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Building2, Globe2, Eye, CalendarCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-interface MetricProps {
+export interface MetricProps {
   label: string;
   targetValue: number;
   startValue?: number;
@@ -13,7 +13,7 @@ interface MetricProps {
   icon: LucideIcon;
 }
 
-function AnimatedMetric({
+export function AnimatedMetric({
   label,
   targetValue,
   startValue = 0,
@@ -68,18 +68,18 @@ function AnimatedMetric({
     <div
       onMouseEnter={runCountAnimation}
       onClick={runCountAnimation}
-      className="group relative flex flex-col items-center sm:items-start gap-3 rounded-2xl bg-[#520000] border border-[#FAF6F0]/10 px-6 py-7 sm:py-8 text-center sm:text-left cursor-pointer select-none transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D7C3B1]/50 hover:shadow-xl"
+      className="group relative flex flex-col items-center sm:items-start gap-2 rounded-xl bg-[#520000] border border-[#FAF6F0]/10 px-4 py-4 sm:py-5 text-center sm:text-left cursor-pointer select-none transition-all duration-300 hover:-translate-y-1 hover:border-[#D7C3B1]/50 hover:shadow-lg"
     >
-      <div className="w-11 h-11 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center group-hover:bg-[#D7C3B1]/20 transition-colors">
-        <Icon className="w-5 h-5 text-[#D7C3B1]" />
+      <div className="w-8 h-8 rounded-lg bg-[#FAF6F0]/10 flex items-center justify-center group-hover:bg-[#D7C3B1]/20 transition-colors">
+        <Icon className="w-4 h-4 text-[#D7C3B1]" />
       </div>
 
-      <div className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-[#FAF6F0] tabular-nums leading-none">
+      <div className="font-sans text-xl sm:text-2xl font-extrabold tracking-tight text-[#FAF6F0] tabular-nums leading-none">
         {prefix}
         {displayValue}
         {suffix}
       </div>
-      <p className="text-xs sm:text-sm text-[#D7C3B1] group-hover:text-white transition-colors">
+      <p className="text-[11px] sm:text-xs text-[#D7C3B1] group-hover:text-white transition-colors">
         {label}
       </p>
     </div>
@@ -93,10 +93,10 @@ const METRICS: MetricProps[] = [
   { targetValue: 2019, startValue: 2009, label: "Founded", icon: CalendarCheck },
 ];
 
-export function StatLedger() {
+export function StatLedger({ metrics = METRICS }: { metrics?: MetricProps[] }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      {METRICS.map((metric) => (
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {metrics.map((metric) => (
         <AnimatedMetric key={metric.label} {...metric} />
       ))}
     </div>

@@ -40,7 +40,7 @@ export default function ContactSection({ onOpenAudit }: ContactSectionProps) {
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#520000] block mb-3">
           Get In Touch
         </span>
-        <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#140202] mb-10">
+        <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#140202] mb-10">
           Reach the team directly.
         </h2>
 

@@ -6,7 +6,6 @@ import Hero from "@/components/Hero";
 import NumbersStrip from "@/components/NumbersStrip";
 import ClientLogosSection from "@/components/ClientLogosSection";
 import HomeServicesSection from "@/components/HomeServicesSection";
-import DriveMediaSection from "@/components/DriveMediaSection";
 import RowTestimonialsSection from "@/components/RowTestimonialsSection";
 import WhereWeWorkMapSection from "@/components/WhereWeWorkMapSection";
 import AuditCalloutSection from "@/components/AuditCalloutSection";
@@ -51,9 +50,6 @@ export default function Home() {
 
       {/* Section 5: Services (Social Media Management, Branding & Designing, Video Editing, Paid Ads, PR & Influencer Marketing, Personal Branding, Email Marketing) */}
       <HomeServicesSection onOpenQuote={handleOpenQuote} />
-
-      {/* Section 6: Best pictures and videos from drive */}
-      <DriveMediaSection />
 
       {/* Section 7: Testimonial total 6 in row form */}
       <RowTestimonialsSection />

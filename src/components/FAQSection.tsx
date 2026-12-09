@@ -23,11 +23,11 @@ export default function FAQSection() {
             </span>
           </div>
 
-          <h2 className="text-4xl sm:text-6xl font-display font-medium text-[#140202] uppercase tracking-tight">
+          <h2 className="text-4xl sm:text-6xl font-display font-bold text-[#140202] tracking-tight">
             Frequently asked{" "}
-            <span className="italic font-serif font-normal text-[#520000]">questions</span>.
+            <span className="italic font-normal text-[#520000]">questions</span>.
           </h2>
-          <p className="mt-3 text-base text-[#3D261E] font-normal">
+          <p className="mt-3 text-base text-[#5A4842] font-normal">
             Everything you need to know about working with Axoyl Digital on your social channels.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function FAQSection() {
               </button>
 
               {openIndex === idx && (
-                <div className="px-6 pb-6 pt-1 text-sm text-[#3D261E] leading-relaxed font-normal border-t border-[#D7C3B1]/40">
+                <div className="px-6 pb-6 pt-1 text-sm text-[#5A4842] leading-relaxed font-normal border-t border-[#D7C3B1]/40">
                   {faq.answer}
                 </div>
               )}

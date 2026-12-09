@@ -46,24 +46,34 @@ export const PORTFOLIO_HEADER = {
 // Page 2: Unmatched Marketing Solutions at Axoyl Digital
 export const UNMATCHED_SOLUTIONS: UnmatchedSolution[] = [
   {
-    title: "Branding & Creative Design",
+    title: "Branding & Designing",
     description:
-      "Crafting unique, visually compelling brand identities that resonate with your audience.",
+      "We make brands look as good as their ideas. From visual identities to creative designs, we build visuals that stick.",
   },
   {
-    title: "Social Media & Content Management",
+    title: "Video Editing",
     description:
-      "Engaging and optimized content strategies that amplify your brand's voice across platforms.",
+      "We turn raw footage into scroll-stopping content. Every cut, frame, and transition has a purpose.",
   },
   {
-    title: "Performance Marketing & Digital Growth",
+    title: "Paid Ads",
     description:
-      "Data-driven strategies that deliver measurable results and sustainable business growth.",
+      "We put your brand in front of the right people. Smarter targeting, better reach, and campaigns built to convert.",
   },
   {
-    title: "Influencer Marketing & Talent Management",
+    title: "PR & Influencer Marketing",
     description:
-      "Building strategic partnerships with influencers to enhance your brand's credibility and reach.",
+      "We get people talking about your brand. From creator collaborations to strategic PR, we turn visibility into influence.",
+  },
+  {
+    title: "Personal Branding",
+    description:
+      "Your name deserves its own spotlight. We help you build your digital identity, find your voice, and become a brand people remember.",
+  },
+  {
+    title: "Email Marketing",
+    description:
+      "We make every inbox interaction count. From engaging campaigns to smart email strategies, we turn subscribers into customers.",
   },
 ];
 
@@ -297,58 +307,58 @@ export const EXACT_TESTIMONIALS: Testimonial[] = [
 // Page 22: Exact Team Members from Portfolio
 export const EXACT_TEAM: TeamMember[] = [
   {
-    name: "Esha",
-    role: "FOUNDER & CREATIVE HEAD",
+    name: "Esha Rafaqat Chatha",
+    role: "Founder & Creative Director",
     tag: "Creative Leadership",
-    image: "/team/esha-founder.jpeg",
+    image: "/team/esha-chatha.png",
+  },
+  {
+    name: "Shahzad Sheikh",
+    role: "Design Team Lead",
+    tag: "Design & Identity",
+    image: "/team/shahzad-sheikh.png",
   },
   {
     name: "Hammad",
-    role: "BD MANAGER",
+    role: "Senior Business Developer",
     tag: "Business Development",
-    image: "/team/hammad-bd.jpeg",
+    image: "/team/hammad.png",
   },
   {
-    name: "Shahzad",
-    role: "CREATIVE DESIGNER",
-    tag: "Design & Identity",
-    image: "/team/shahzad-designer.jpeg",
-  },
-  {
-    name: "Anamta Ismael",
-    role: "TEAM MEMBER",
+    name: "Anamta Ismail",
+    role: "Social Media Manager",
     tag: "Axoyl Digital",
-    image: "/team/anamta-ismael.jpeg",
+    image: "/team/anamta-ismail.png",
+  },
+  {
+    name: "Shayan Saleem",
+    role: "Senior Video Editor",
+    tag: "Axoyl Digital",
+    image: "/team/shayan-saleem.png",
+  },
+  {
+    name: "Fatima Batool",
+    role: "Community Manager",
+    tag: "Axoyl Digital",
+    image: "/team/fatima-batool.png",
   },
   {
     name: "Bilal Zahid",
-    role: "TEAM MEMBER",
+    role: "Creative Designer & Editor",
     tag: "Axoyl Digital",
-    image: "/team/bilal-zahid.jpeg",
+    image: "/team/bilal-zahid.png",
   },
   {
-    name: "Chaudhary Zuhaib",
-    role: "TEAM MEMBER",
+    name: "Kashaf Maheen",
+    role: "Account Manager",
     tag: "Axoyl Digital",
-    image: "/team/chaudhary-zuhaib.jpeg",
+    image: "/team/kashaf-maheen.png",
   },
   {
-    name: "Fatima",
-    role: "TEAM MEMBER",
+    name: "Zulqarnain",
+    role: "Email Marketing Manager",
     tag: "Axoyl Digital",
-    image: "/team/fatima.jpeg",
-  },
-  {
-    name: "Kashaf",
-    role: "TEAM MEMBER",
-    tag: "Axoyl Digital",
-    image: "/team/kashaf.jpeg",
-  },
-  {
-    name: "Shayan",
-    role: "TEAM MEMBER",
-    tag: "Axoyl Digital",
-    image: "/team/shayan.jpeg",
+    image: "/team/zulqarnain.png",
   },
 ];
 
@@ -383,7 +393,6 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
       "/images/drive/hestia-harlow/hestia-4.jpeg",
       "/images/drive/hestia-harlow/hestia-5.jpeg",
     ],
-    video: "/images/drive/hestia-harlow/hestia-video.mp4",
     stat: "Full Seasonal Calendar",
     category: "Events & Hospitality",
     location: "United States · East Coast",
@@ -534,9 +543,9 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "Fly Seekers is a travel agency in Dubai, and we gave them a social presence that makes people want to pack a bag. We shaped their branding, designed their visuals and ran their social media. The feed feels bright, trustworthy and full of wanderlust. Every post was made to do two jobs: show the destination, and make it easy to book with Fly Seekers.",
     images: [
+      "/images/drive/flyseeker/flyseeker-3.png",
       "/images/drive/flyseeker/flyseeker-1.png",
       "/images/drive/flyseeker/flyseeker-2.png",
-      "/images/drive/flyseeker/flyseeker-3.png",
       "/images/drive/flyseeker/flyseeker-4.png",
     ],
     video: "/images/drive/flyseeker/flyseeker-video.mp4",
@@ -628,7 +637,7 @@ export const EXACT_CONTACT = {
   whatsappNumber: "923359441111",
   email: "hello@axoyldigital.com",
   founderEmail: "hello@axoyldigital.com",
-  address: "Will add soon, getting one.",
+  address: "13-D Commercial, Valencia Town, Lahore",
 };
 
 export const AGENCY_INFO = {
@@ -640,7 +649,7 @@ export const AGENCY_INFO = {
   whatsappNumber: "923359441111",
   email: "hello@axoyldigital.com",
   founderEmail: "hello@axoyldigital.com",
-  address: "Will add soon, getting one.",
+  address: "13-D Commercial, Valencia Town, Lahore",
   instagram: "axoyl.digital",
   instagramPk: "axoyldigital.pk",
   linkedin: "axoyldigital",

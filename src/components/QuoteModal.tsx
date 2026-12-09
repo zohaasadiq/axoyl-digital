@@ -257,7 +257,7 @@ export default function QuoteModal({
               </div>
 
               {/* SLA Notice Box */}
-              <div className="max-w-sm mx-auto p-4 rounded-2xl bg-[#FAF6F0] border border-[#D7C3B1] text-xs text-[#3D261E] space-y-1.5 text-left">
+              <div className="max-w-sm mx-auto p-4 rounded-2xl bg-[#FAF6F0] border border-[#D7C3B1] text-xs text-[#5A4842] space-y-1.5 text-left">
                 <div className="flex items-center justify-between font-semibold">
                   <span>Guaranteed SLA Turnaround:</span>
                   <span className="text-[#520000] font-bold">{mode === "audit" ? "48 Hours" : "24 Hours"}</span>
@@ -338,7 +338,7 @@ export default function QuoteModal({
                         className={`px-3 py-1.5 rounded-full text-[11px] font-medium border transition-all ${
                           isSelected
                             ? "bg-[#520000] text-white border-[#520000] font-semibold"
-                            : "bg-[#FAF6F0] text-[#3D261E] border-[#D7C3B1] hover:border-[#520000]"
+                            : "bg-[#FAF6F0] text-[#5A4842] border-[#D7C3B1] hover:border-[#520000]"
                         }`}
                       >
                         {svc}

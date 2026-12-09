@@ -13,15 +13,15 @@ export default function ViralShowcase() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-medium text-[#140202] uppercase tracking-tight">
-            REELS &amp; VIDEOS<span className="text-[#520000]">.</span>
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-bold text-[#140202] tracking-tight">
+            Reels &amp; Videos<span className="text-[#520000]">.</span>
           </h2>
 
           <h3 className="mt-2 text-xl font-serif text-[#520000] font-bold">
             BEFORE / AFTER ANALYTICS
           </h3>
 
-          <p className="mt-4 text-base text-[#3D261E] font-normal leading-relaxed">
+          <p className="mt-4 text-base text-[#5A4842] font-normal leading-relaxed">
             Directly from Axoyl Digital&apos;s verified client campaigns: scroll-stopping short-form views, audience engagement, and dramatic account growth.
           </p>
         </div>
@@ -34,7 +34,7 @@ export default function ViralShowcase() {
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
                 activeTab === "reels"
                   ? "bg-[#520000] text-white shadow-md"
-                  : "text-[#3D261E] hover:text-[#520000]"
+                  : "text-[#5A4842] hover:text-[#520000]"
               }`}
             >
               <Play className="w-3.5 h-3.5" />
@@ -45,7 +45,7 @@ export default function ViralShowcase() {
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
                 activeTab === "analytics"
                   ? "bg-[#520000] text-white shadow-md"
-                  : "text-[#3D261E] hover:text-[#520000]"
+                  : "text-[#5A4842] hover:text-[#520000]"
               }`}
             >
               <BarChart3 className="w-3.5 h-3.5" />
@@ -56,7 +56,7 @@ export default function ViralShowcase() {
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
                 activeTab === "snippets"
                   ? "bg-[#520000] text-white shadow-md"
-                  : "text-[#3D261E] hover:text-[#520000]"
+                  : "text-[#5A4842] hover:text-[#520000]"
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" />

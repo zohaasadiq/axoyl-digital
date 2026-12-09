@@ -20,7 +20,7 @@ export function AuditCalloutCard({ onOpenAudit }: AuditCalloutProps) {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="max-w-xl">
           <p className="text-sm text-[#520000] mb-2">Free social media audit</p>
-          <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#140202] mb-1.5">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#140202] mb-1.5">
             Send us your handle.
           </h2>
           <p className="text-xs sm:text-sm text-[#5A4842] leading-relaxed">

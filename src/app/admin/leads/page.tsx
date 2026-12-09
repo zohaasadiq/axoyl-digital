@@ -228,7 +228,7 @@ export default function LeadsDashboardPage() {
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
                 filterType === "all"
                   ? "bg-[#520000] text-white shadow-sm"
-                  : "bg-white text-[#3D261E] border border-[#D7C3B1] hover:border-[#520000]"
+                  : "bg-white text-[#5A4842] border border-[#D7C3B1] hover:border-[#520000]"
               }`}
             >
               All ({leads.length})
@@ -238,7 +238,7 @@ export default function LeadsDashboardPage() {
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
                 filterType === "new"
                   ? "bg-[#520000] text-white shadow-sm"
-                  : "bg-white text-[#3D261E] border border-[#D7C3B1] hover:border-[#520000]"
+                  : "bg-white text-[#5A4842] border border-[#D7C3B1] hover:border-[#520000]"
               }`}
             >
               Pending ({leads.filter((l) => l.status !== "contacted").length})
@@ -248,7 +248,7 @@ export default function LeadsDashboardPage() {
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
                 filterType === "contacted"
                   ? "bg-[#520000] text-white shadow-sm"
-                  : "bg-white text-[#3D261E] border border-[#D7C3B1] hover:border-[#520000]"
+                  : "bg-white text-[#5A4842] border border-[#D7C3B1] hover:border-[#520000]"
               }`}
             >
               Contacted ({leads.filter((l) => l.status === "contacted").length})
@@ -327,7 +327,7 @@ export default function LeadsDashboardPage() {
                       </div>
 
                       {lead.message && (
-                        <p className="text-xs text-[#3D261E] bg-[#FAF6F0] p-2.5 rounded-xl border border-[#D7C3B1]/60 mt-2">
+                        <p className="text-xs text-[#5A4842] bg-[#FAF6F0] p-2.5 rounded-xl border border-[#D7C3B1]/60 mt-2">
                           &ldquo;{lead.message}&rdquo;
                         </p>
                       )}

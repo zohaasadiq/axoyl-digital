@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Video, X } from "lucide-react";
 
 type Slide = {
@@ -216,6 +217,19 @@ export default function Hero() {
 
       {/* Work filmstrip — full-bleed horizontal scroll */}
       <WorkFilmstrip onOpen={setLightbox} />
+
+      {/* Bottom micro-link to full portfolio gallery */}
+      <div className="relative text-center mt-10 sm:mt-12">
+        <p className="text-xs text-[#D7C3B1]/80">
+          Want to see more?{" "}
+          <Link
+            href="/portfolio"
+            className="font-bold text-[#FAF6F0] underline underline-offset-4 hover:text-white transition-colors ml-1"
+          >
+            View our full work →
+          </Link>
+        </p>
+      </div>
 
       {lightbox && <Lightbox slide={lightbox} onClose={() => setLightbox(null)} />}
     </section>

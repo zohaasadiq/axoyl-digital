@@ -46,15 +46,15 @@ export default function TestimonialsSection() {
               </div>
 
               {/* Title from Portfolio / Trifid Inspiration */}
-              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-medium text-[#140202] uppercase tracking-tight leading-[1.04] mb-4">
+              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-display font-bold text-[#140202] tracking-tight leading-[1.04] mb-4">
                 Don&apos;t take{" "}
-                <span className="italic font-serif font-normal text-[#520000] relative inline-block">
+                <span className="italic font-normal text-[#520000] relative inline-block">
                   our word for it
                 </span>
                 <span className="text-[#520000]">.</span>
               </h2>
 
-              <p className="text-base text-[#3D261E] font-normal leading-relaxed mb-8 max-w-md">
+              <p className="text-base text-[#5A4842] font-normal leading-relaxed mb-8 max-w-md">
                 Unedited reviews directly from founders, CEOs, and brand managers who scaled their social presence with Esha and Axoyl Digital.
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function TestimonialsSection() {
                   className={`text-xs font-bold tracking-wider px-3.5 py-1.5 rounded-full transition-all ${
                     currentIndex === idx
                       ? "bg-[#520000] text-white shadow-sm"
-                      : "bg-white text-[#3D261E] border border-[#D7C3B1]/70 hover:border-[#520000] hover:text-[#520000]"
+                      : "bg-white text-[#5A4842] border border-[#D7C3B1]/70 hover:border-[#520000] hover:text-[#520000]"
                   }`}
                 >
                   {t.company}
