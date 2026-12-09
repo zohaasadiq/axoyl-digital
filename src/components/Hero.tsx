@@ -304,6 +304,10 @@ export default function Hero() {
                 Marketing Agency
               </span>
             </h1>
+            <p className="mt-5 max-w-md mx-auto lg:mx-0 text-sm sm:text-base text-[#FAF6F0]/80 leading-relaxed">
+              High-impact content, sharp strategy and creative execution. Trusted by 37+ brands
+              across Pakistan, the USA and UAE since 2019.
+            </p>
           </div>
 
           {/* Single-slide carousel — sourced dynamically from
