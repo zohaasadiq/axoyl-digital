@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { useRegion } from "@/context/RegionContext";
+import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import NumbersStrip from "@/components/NumbersStrip";
@@ -18,17 +16,9 @@ import CookieBanner from "@/components/CookieBanner";
 import QuoteModal from "@/components/QuoteModal";
 
 export default function Home() {
-  const router = useRouter();
-  const { region, hydrated } = useRegion();
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [modalService, setModalService] = useState<string | undefined>(undefined);
   const [modalMode, setModalMode] = useState<"quote" | "audit">("quote");
-
-  useEffect(() => {
-    if (hydrated && region === "INTL") {
-      router.replace("/clinics");
-    }
-  }, [hydrated, region, router]);
 
   const handleOpenQuote = (service?: string) => {
     setModalMode("quote");
@@ -45,13 +35,9 @@ export default function Home() {
     setIsQuoteModalOpen(false);
   };
 
-  if (hydrated && region === "INTL") {
-    return null;
-  }
-
   return (
     <main className="min-h-screen bg-[#FAF6F0] text-[#140202] selection:bg-[#520000] selection:text-white">
-      {/* 00. Global Navigation: Home · For Clinics · Work · Services · Plans · About · Contact */}
+      {/* 00. Global Navigation: Home · Services · Portfolio · Case Studies · Our Story · Contact */}
       <Navbar onOpenQuote={handleOpenQuote} onOpenAudit={handleOpenAudit} />
 
       {/* HeroSection: Identity statement and work filmstrip */}

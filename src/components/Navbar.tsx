@@ -5,14 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useRegion } from "@/context/RegionContext";
 
 interface NavbarProps {
   onOpenQuote?: (service?: string) => void;
   onOpenAudit?: () => void;
 }
 
-const PK_NAV_LINKS = [
+const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
   { href: "/portfolio", label: "Portfolio" },
@@ -21,21 +20,12 @@ const PK_NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-const INTL_NAV_LINKS = [
-  { href: "/clinics", label: "Home" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
-
 export default function Navbar({ onOpenQuote, onOpenAudit }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-  const { region } = useRegion();
-  const isIntl = region === "INTL";
-  const navLinks = isIntl ? INTL_NAV_LINKS : PK_NAV_LINKS;
-  const homeHref = isIntl ? "/clinics" : "/";
+  const navLinks = NAV_LINKS;
+  const homeHref = "/";
 
   useEffect(() => {
     const handleScroll = () => {
