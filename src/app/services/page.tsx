@@ -247,9 +247,9 @@ const HOW_WE_WORK = [
 ];
 
 const WHY_AXOYL_METRICS = [
-  { targetValue: 37, suffix: "+", label: "Brands retained", icon: Users },
-  { targetValue: 6, label: "Countries served", icon: Target },
-  { targetValue: 2, suffix: "M+", label: "Organic views generated", icon: Compass },
+  { targetValue: 37, suffix: "+", label: "Brands Retained", icon: Users },
+  { targetValue: 6, label: "Countries Served", icon: Target },
+  { targetValue: 2, suffix: "M+", label: "Organic Views Generated", icon: Compass },
 ];
 
 export default function ServicesPage() {

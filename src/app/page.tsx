@@ -19,16 +19,13 @@ import QuoteModal from "@/components/QuoteModal";
 export default function Home() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [modalService, setModalService] = useState<string | undefined>(undefined);
-  const [modalMode, setModalMode] = useState<"quote" | "audit">("quote");
 
   const handleOpenQuote = (service?: string) => {
-    setModalMode("quote");
     setModalService(service || "Social Media Management");
     setIsQuoteModalOpen(true);
   };
 
   const handleOpenAudit = () => {
-    setModalMode("audit");
     setIsQuoteModalOpen(true);
   };
 
@@ -82,7 +79,6 @@ export default function Home() {
         isOpen={isQuoteModalOpen}
         onClose={handleCloseModal}
         initialService={modalService}
-        initialMode={modalMode}
       />
     </main>
   );

@@ -1,14 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { X, Sparkles, Send, CheckCircle2, MessageCircle, Mail, Loader2, ArrowRight, Clock, AlertCircle } from "lucide-react";
+import { X, Sparkles, Send, CheckCircle2, MessageCircle, Loader2, Clock } from "lucide-react";
 import { EXACT_CONTACT } from "@/lib/data";
 
 export interface QuoteModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialService?: string;
-  initialMode?: "quote" | "audit";
 }
 
 const ALL_SERVICES = [
@@ -29,13 +28,14 @@ const BUDGET_RANGES = [
   "Quoted in PKR (Pakistan local)",
 ];
 
+const COOLDOWN_HOURS = 48;
+const COOLDOWN_STORAGE_KEY = "axoyl_active_audit";
+
 export default function QuoteModal({
   isOpen,
   onClose,
   initialService = "Social media management",
-  initialMode = "quote",
 }: QuoteModalProps) {
-  const [mode, setMode] = useState<"quote" | "audit">(initialMode);
   const [selectedServices, setSelectedServices] = useState<string[]>([initialService]);
 
   // Form states
@@ -57,14 +57,12 @@ export default function QuoteModal({
   const [existingBrand, setExistingBrand] = useState("");
   const [existingRefId, setExistingRefId] = useState("");
 
-  const checkCooldown = (currentMode: "quote" | "audit") => {
+  const checkCooldown = () => {
     try {
-      const storageKey = currentMode === "audit" ? "axoyl_active_audit" : "axoyl_active_quote";
-      const saved = localStorage.getItem(storageKey);
+      const saved = localStorage.getItem(COOLDOWN_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        const cooldownHours = currentMode === "audit" ? 48 : 24;
-        const cooldownMs = cooldownHours * 60 * 60 * 1000;
+        const cooldownMs = COOLDOWN_HOURS * 60 * 60 * 1000;
         const elapsed = Date.now() - Number(parsed.timestamp);
         if (elapsed < cooldownMs) {
           const remaining = Math.max(1, Math.ceil((cooldownMs - elapsed) / (1000 * 60 * 60)));
@@ -74,7 +72,7 @@ export default function QuoteModal({
           setExistingRefId(parsed.id || "");
           return true;
         } else {
-          localStorage.removeItem(storageKey);
+          localStorage.removeItem(COOLDOWN_STORAGE_KEY);
         }
       }
     } catch {
@@ -90,16 +88,13 @@ export default function QuoteModal({
         prev.includes(initialService) ? prev : [...prev, initialService]
       );
     }
-    if (initialMode) {
-      setMode(initialMode);
-    }
-  }, [initialService, initialMode, isOpen]);
+  }, [initialService, isOpen]);
 
   useEffect(() => {
     if (isOpen) {
-      checkCooldown(mode);
+      checkCooldown();
     }
-  }, [isOpen, mode]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -120,7 +115,7 @@ export default function QuoteModal({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: mode === "audit" ? "free_audit" : "quote_request",
+          type: "free_audit",
           name,
           email,
           brand,
@@ -136,13 +131,12 @@ export default function QuoteModal({
 
       if (data.alreadySubmitted) {
         setAlreadyPlaced(true);
-        setCooldownRemainingHours(data.remainingHours || (mode === "audit" ? 48 : 24));
+        setCooldownRemainingHours(data.remainingHours || COOLDOWN_HOURS);
         setExistingBrand(data.lead?.brandName || brand || "");
         setExistingRefId(data.lead?.id || "");
         try {
-          const storageKey = mode === "audit" ? "axoyl_active_audit" : "axoyl_active_quote";
           localStorage.setItem(
-            storageKey,
+            COOLDOWN_STORAGE_KEY,
             JSON.stringify({
               timestamp: new Date(data.lead?.timestamp || Date.now()).getTime(),
               id: data.lead?.id,
@@ -158,9 +152,8 @@ export default function QuoteModal({
         setSubmissionId(data.lead.id);
         setSubmitted(true);
         try {
-          const storageKey = mode === "audit" ? "axoyl_active_audit" : "axoyl_active_quote";
           localStorage.setItem(
-            storageKey,
+            COOLDOWN_STORAGE_KEY,
             JSON.stringify({
               timestamp: Date.now(),
               id: data.lead.id,
@@ -180,9 +173,7 @@ export default function QuoteModal({
 
   const handleWhatsAppRedirect = () => {
     const text = encodeURIComponent(
-      `Hello Esha & Axoyl team,\n\nI just requested a ${
-        mode === "audit" ? "Free Social Media Audit" : "Quote"
-      } for my brand:\n\n• Name: ${name || "N/A"}\n• Brand: ${brand || "N/A"}\n• Handle/URL: ${handle || "N/A"}\n• Services: ${selectedServices.join(", ") || "General Inquiry"}\n\nLooking forward to hearing from you within 24 hours!`
+      `Hello Esha & Axoyl team,\n\nI just requested a Free Social Media Audit for my brand:\n\n• Name: ${name || "N/A"}\n• Brand: ${brand || "N/A"}\n• Handle/URL: ${handle || "N/A"}\n• Services: ${selectedServices.join(", ") || "General Inquiry"}\n\nLooking forward to hearing from you within 48 hours!`
     );
     window.open(`https://wa.me/${EXACT_CONTACT.whatsappNumber}?text=${text}`, "_blank");
   };
@@ -200,124 +191,64 @@ export default function QuoteModal({
         </button>
 
         {alreadyPlaced ? (
-          <div>
-            {/* Mode Switcher */}
-            <div className="inline-flex p-1 rounded-full bg-[#FAF6F0] border border-[#D7C3B1] mb-5">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("quote");
-                  checkCooldown("quote");
-                }}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                  mode === "quote"
-                    ? "bg-[#520000] text-white shadow-sm"
-                    : "text-[#5A4842] hover:text-[#140202]"
-                }`}
-              >
-                Get a Quote
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("audit");
-                  checkCooldown("audit");
-                }}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                  mode === "audit"
-                    ? "bg-[#520000] text-white shadow-sm"
-                    : "text-[#5A4842] hover:text-[#140202]"
-                }`}
-              >
-                Free Audit (48h)
-              </button>
+          <div className="text-center py-6 space-y-4">
+            <div className="w-14 h-14 rounded-full bg-amber-50 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-600 shadow-sm">
+              <Clock className="w-7 h-7" />
             </div>
 
-            <div className="text-center py-6 space-y-4">
-              <div className="w-14 h-14 rounded-full bg-amber-50 border border-amber-500/40 flex items-center justify-center mx-auto text-amber-600 shadow-sm">
-                <Clock className="w-7 h-7" />
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-bold uppercase tracking-wider mb-2">
+                <Sparkles className="w-3 h-3 text-amber-700" />
+                <span>Request In Progress</span>
               </div>
-
-              <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-[11px] font-bold uppercase tracking-wider mb-2">
-                  <Sparkles className="w-3 h-3 text-amber-700" />
-                  <span>Request In Progress</span>
-                </div>
-                <h3 className="text-2xl font-serif font-bold text-[#140202]">
-                  You have already placed a request.
-                </h3>
-                <p className="text-xs text-[#5A4842] mt-2 max-w-sm mx-auto leading-relaxed">
-                  We already received your {mode === "audit" ? "Free Social Media Audit" : "Quote"} request {existingBrand ? `for "${existingBrand}"` : ""} and our team is actively reviewing your brand.
+              <h3 className="text-2xl font-serif font-bold text-[#140202]">
+                You have already placed a request.
+              </h3>
+              <p className="text-xs text-[#5A4842] mt-2 max-w-sm mx-auto leading-relaxed">
+                We already received your Free Social Media Audit request {existingBrand ? `for "${existingBrand}"` : ""} and our team is actively reviewing your brand.
+              </p>
+              {existingRefId && (
+                <p className="text-[11px] text-[#520000] font-bold uppercase tracking-wider mt-2">
+                  Reference: {existingRefId}
                 </p>
-                {existingRefId && (
-                  <p className="text-[11px] text-[#520000] font-bold uppercase tracking-wider mt-2">
-                    Reference: {existingRefId}
-                  </p>
-                )}
-              </div>
+              )}
+            </div>
 
-              {/* SLA Notice Box */}
-              <div className="max-w-sm mx-auto p-4 rounded-2xl bg-[#FAF6F0] border border-[#D7C3B1] text-xs text-[#5A4842] space-y-1.5 text-left">
-                <div className="flex items-center justify-between font-semibold">
-                  <span>Guaranteed SLA Turnaround:</span>
-                  <span className="text-[#520000] font-bold">{mode === "audit" ? "48 Hours" : "24 Hours"}</span>
-                </div>
-                <p className="text-[11px] text-[#5A4842] leading-relaxed">
-                  To maintain the quality of our audits and strategy proposals, you can place another request once the specified review period is completed
-                  {cooldownRemainingHours ? ` (~${cooldownRemainingHours}h remaining).` : "."}
-                </p>
+            {/* SLA Notice Box */}
+            <div className="max-w-sm mx-auto p-4 rounded-2xl bg-[#FAF6F0] border border-[#D7C3B1] text-xs text-[#5A4842] space-y-1.5 text-left">
+              <div className="flex items-center justify-between font-semibold">
+                <span>Guaranteed SLA Turnaround:</span>
+                <span className="text-[#520000] font-bold">48 Hours</span>
               </div>
+              <p className="text-[11px] text-[#5A4842] leading-relaxed">
+                To maintain the quality of our audits and strategy proposals, you can place another request once the specified review period is completed
+                {cooldownRemainingHours ? ` (~${cooldownRemainingHours}h remaining).` : "."}
+              </p>
+            </div>
 
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleWhatsAppRedirect}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[#25D366] text-white hover:bg-[#20ba59] transition-all shadow-sm"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Ask For Update on WhatsApp</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#140202] border border-[#D7C3B1] hover:bg-[#FAF6F0] transition-all"
-                >
-                  Done
-                </button>
-              </div>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleWhatsAppRedirect}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[#25D366] text-white hover:bg-[#20ba59] transition-all shadow-sm"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Ask For Update on WhatsApp</span>
+              </button>
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-white text-[#140202] border border-[#D7C3B1] hover:bg-[#FAF6F0] transition-all"
+              >
+                Done
+              </button>
             </div>
           </div>
         ) : !submitted ? (
           <div>
-            {/* Mode Switcher */}
-            <div className="inline-flex p-1 rounded-full bg-[#FAF6F0] border border-[#D7C3B1] mb-5">
-              <button
-                type="button"
-                onClick={() => setMode("quote")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                  mode === "quote"
-                    ? "bg-[#520000] text-white shadow-sm"
-                    : "text-[#5A4842] hover:text-[#140202]"
-                }`}
-              >
-                Get a Quote
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("audit")}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                  mode === "audit"
-                    ? "bg-[#520000] text-white shadow-sm"
-                    : "text-[#5A4842] hover:text-[#140202]"
-                }`}
-              >
-                Free Audit (48h)
-              </button>
-            </div>
-
             <div className="mb-5 pr-6">
               <h3 className="text-2xl font-serif font-bold text-[#140202]">
-                {mode === "audit" ? "Free Social Media Audit" : "Tell Us About Your Brand"}
+                Free Social Media Audit
               </h3>
             </div>
 
@@ -392,16 +323,14 @@ export default function QuoteModal({
                   ) : (
                     <>
                       <Send className="w-3.5 h-3.5" />
-                      <span>
-                        {mode === "audit" ? "Get My Free Audit" : "Send Quote Request"}
-                      </span>
+                      <span>Get My Free Audit</span>
                     </>
                   )}
                 </button>
               </div>
 
               <div className="flex items-center justify-end text-[11px] text-[#5A4842] pt-1">
-                <span className="font-semibold text-[#520000]">Reply within 24h</span>
+                <span className="font-semibold text-[#520000]">Reply within 48h</span>
               </div>
             </form>
           </div>
@@ -413,10 +342,10 @@ export default function QuoteModal({
 
             <div>
               <h3 className="text-2xl font-serif font-bold text-[#140202]">
-                {mode === "audit" ? "Audit Request Received!" : "Quote Request Received!"}
+                Audit Request Received!
               </h3>
               <p className="text-xs text-[#5A4842] mt-1 max-w-sm mx-auto leading-relaxed">
-                Thank you! Esha and our team will review {brand ? `"${brand}"` : "your brand"} and reply within 24 hours.
+                Thank you! Esha and our team will review {brand ? `"${brand}"` : "your brand"} and reply within 48 hours.
               </p>
               {submissionId && (
                 <p className="text-[11px] text-[#520000] font-bold uppercase tracking-wider mt-2">

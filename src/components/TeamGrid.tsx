@@ -13,7 +13,7 @@ export default function TeamGrid() {
             Meet The Team
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-[#140202] tracking-tight">
-            The people behind Axoyl.
+            The People Behind Axoyl.
           </h2>
         </div>
 

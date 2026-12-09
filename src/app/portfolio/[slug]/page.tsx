@@ -66,7 +66,6 @@ function Lightbox({ item, onClose }: { item: GalleryItem; onClose: () => void })
 export default function CaseStudyPage() {
   const params = useParams<{ slug: string }>();
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<"quote" | "audit">("quote");
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
   const index = CLIENT_CASE_STUDIES.findIndex((s) => s.id === params.slug);
@@ -87,12 +86,10 @@ export default function CaseStudyPage() {
   ].slice(0, 6);
 
   const handleOpenQuote = () => {
-    setModalMode("quote");
     setIsQuoteModalOpen(true);
   };
 
   const handleOpenAudit = () => {
-    setModalMode("audit");
     setIsQuoteModalOpen(true);
   };
 
@@ -192,7 +189,6 @@ export default function CaseStudyPage() {
         isOpen={isQuoteModalOpen}
         onClose={() => setIsQuoteModalOpen(false)}
         initialService={study.service}
-        initialMode={modalMode}
       />
 
       {lightboxItem && <Lightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />}

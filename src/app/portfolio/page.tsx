@@ -94,7 +94,6 @@ export default function PortfolioPage() {
         isOpen={isQuoteModalOpen}
         onClose={() => setIsQuoteModalOpen(false)}
         initialService={quoteService}
-        initialMode="quote"
       />
 
       {/* Private Portfolio Request Modal */}

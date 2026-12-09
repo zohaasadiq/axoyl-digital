@@ -111,11 +111,11 @@ export default function CaseStudiesPage() {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#520000]/25 bg-white mb-6 shadow-xs">
             <Lock className="w-3.5 h-3.5 text-[#520000]" />
             <span className="text-xs font-bold tracking-[0.2em] text-[#520000] uppercase">
-              Confidential Client Dossier · 2026 Archive
+              Confidential Client Data · 2026 Archive
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-serif font-bold text-[#140202] tracking-tight leading-[1.1] mb-6">
+          <h1 className="text-balance text-4xl sm:text-6xl font-serif font-bold text-[#140202] tracking-tight leading-[1.1] mb-6">
             Request Our Full{" "}
             <span className="italic font-normal text-[#520000]">Case Studies</span> &amp; Data.
           </h1>
@@ -330,7 +330,6 @@ export default function CaseStudiesPage() {
         isOpen={isQuoteOpen}
         onClose={() => setIsQuoteOpen(false)}
         initialService="Case Studies Inquiry"
-        initialMode="quote"
       />
     </main>
   );

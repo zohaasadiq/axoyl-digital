@@ -87,9 +87,9 @@ export function AnimatedMetric({
 }
 
 const METRICS: MetricProps[] = [
-  { targetValue: 37, suffix: "+", label: "Brands retained", icon: Building2 },
-  { targetValue: 6, label: "Countries served", icon: Globe2 },
-  { targetValue: 2, suffix: "M+", label: "Organic views generated", icon: Eye },
+  { targetValue: 37, suffix: "+", label: "Brands Retained", icon: Building2 },
+  { targetValue: 6, label: "Countries Served", icon: Globe2 },
+  { targetValue: 2, suffix: "M+", label: "Organic Views Generated", icon: Eye },
   { targetValue: 2019, startValue: 2009, label: "Founded", icon: CalendarCheck },
 ];
 

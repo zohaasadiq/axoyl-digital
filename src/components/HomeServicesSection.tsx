@@ -65,7 +65,7 @@ export default function HomeServicesSection({}: HomeServicesProps) {
     <section className="py-14 sm:py-20 bg-[#FAF6F0] border-t border-[#D7C3B1]/60 text-[#140202]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl sm:text-5xl font-serif font-bold text-[#140202] tracking-tight mb-12 sm:mb-16">
-          What we do.
+          What We Do.
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
