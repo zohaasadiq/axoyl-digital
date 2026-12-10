@@ -281,7 +281,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pt-0 lg:pb-0 lg:h-screen lg:flex lg:items-center overflow-hidden bg-gradient-to-br from-[#6B0A0A] via-[#520000] to-[#2A0202] text-[#FAF6F0]">
+    <section className="relative pt-24 sm:pt-28 pb-8 sm:pb-10 lg:pt-0 lg:pb-0 lg:h-screen lg:flex lg:items-center overflow-hidden bg-[#520000] text-[#FAF6F0]">
       {/* Cartographer's grid — a quiet textural backdrop */}
       <div
         className="absolute inset-0 opacity-[0.05] pointer-events-none"
