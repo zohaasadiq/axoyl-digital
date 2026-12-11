@@ -34,9 +34,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-fraunces)", "Georgia", "serif"],
+        serif: ["var(--font-fraunces)", "Times New Roman", "serif"],
         sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
-        display: ["var(--font-fraunces)", "Fraunces", "Georgia", "serif"],
+        display: ["var(--font-fraunces)", "Times New Roman", "serif"],
       },
       animation: {
         "marquee-left": "marquee-left 35s linear infinite",
