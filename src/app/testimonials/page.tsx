@@ -9,9 +9,11 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import ClientShowcase from "@/components/ClientShowcase";
 import { Star, Quote, CheckCircle, MessageSquare } from "lucide-react";
 import { EXACT_TESTIMONIALS } from "@/lib/data";
+import { useTestimonials } from "@/lib/hooks/useSiteContent";
 
 export default function TestimonialsPage() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const testimonials = useTestimonials(EXACT_TESTIMONIALS);
 
   return (
     <main className="min-h-screen bg-[#FAF6F0] text-[#140202]">
@@ -56,7 +58,7 @@ export default function TestimonialsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {EXACT_TESTIMONIALS.map((t) => (
+            {testimonials.map((t) => (
               <div
                 key={t.id}
                 className="rounded-3xl bg-white border border-[#D7C3B1] p-8 shadow-sm flex flex-col justify-between hover:border-[#520000] hover:shadow-xl transition-all"

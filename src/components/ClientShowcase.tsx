@@ -3,37 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Sparkles, CheckCircle2 } from "lucide-react";
-
-// Verified client brand logos extracted directly from Axoyl's portfolio (Page 19)
-const CLIENT_LOGOS = [
-  { id: 1, file: "/clients/client_5.png", name: "Hestia Harlow", sector: "Luxury Catering (USA)" },
-  { id: 2, file: "/clients/client_22.png", name: "ER Organics", sector: "Clean Skincare & Beauty" },
-  { id: 3, file: "/clients/client_14.png", name: "Sarivaa Aesthetics", sector: "Aesthetic Clinic (UK)" },
-  { id: 4, file: "/clients/client_4.png", name: "Kaked Bakery", sector: "Artisanal Vegan Pastry" },
-  { id: 5, file: "/clients/client_9.png", name: "Labusa Travel", sector: "Luxury Travel & Tours" },
-  { id: 6, file: "/clients/client_7.png", name: "Salubrity Organics", sector: "Organic Skincare" },
-  { id: 7, file: "/clients/client_10.png", name: "Shark Sports", sector: "Combat Sports & Fitness" },
-  { id: 8, file: "/clients/client_11.png", name: "The Palm Dubai", sector: "Luxury Hospitality" },
-  { id: 9, file: "/clients/client_21.png", name: "Spogen Athletics", sector: "Activewear & Gear" },
-  { id: 10, file: "/clients/client_24.png", name: "The London Store UK", sector: "British Fashion Retail" },
-  { id: 11, file: "/clients/client_16.png", name: "Circle Coffee Co.", sector: "Artisan Coffee Roasters" },
-  { id: 12, file: "/clients/client_20.png", name: "AurSkin Clinic", sector: "Dermatology & Clinic" },
-  { id: 13, file: "/clients/client_18.png", name: "Devccelator", sector: "Venture & Tech Lab" },
-  { id: 14, file: "/clients/client_12.png", name: "G Invokers", sector: "Digital & Gaming" },
-  { id: 15, file: "/clients/client_13.png", name: "Alphas Aura", sector: "Performance Lifestyle" },
-  { id: 16, file: "/clients/client_2.png", name: "Alphas Core", sector: "Creator & Apparel" },
-  { id: 17, file: "/clients/client_1.png", name: "Apex Taurus", sector: "Athletic & Energy" },
-  { id: 18, file: "/clients/client_3.png", name: "CodeCurly Studio", sector: "Digital Product Lab" },
-  { id: 19, file: "/clients/client_8.png", name: "er Organics Pure", sector: "Botanical Formulations" },
-  { id: 20, file: "/clients/client_15.png", name: "Vertex Kinetic", sector: "Creative Production" },
-  { id: 21, file: "/clients/client_19.png", name: "Salubrity Botanics", sector: "Holistic Skin Health" },
-  { id: 22, file: "/clients/client_23.png", name: "G-Organics Glow", sector: "Natural Cosmetics" },
-  { id: 23, file: "/clients/client_25.png", name: "WIM Codex", sector: "Web3 & Entertainment" },
-  { id: 24, file: "/clients/client_6.png", name: "Circle Festive", sector: "Seasonal Retail" },
-];
-
-const ROW_ONE = CLIENT_LOGOS.slice(0, 12);
-const ROW_TWO = CLIENT_LOGOS.slice(12);
+import { CLIENT_LOGOS_FALLBACK } from "@/lib/data";
+import { useClientLogos } from "@/lib/hooks/useSiteContent";
 
 const KEY_CASE_HIGHLIGHTS = [
   {
@@ -64,6 +35,9 @@ const KEY_CASE_HIGHLIGHTS = [
 
 export default function ClientShowcase() {
   const [activeHighlight, setActiveHighlight] = useState(0);
+  const clientLogos = useClientLogos(CLIENT_LOGOS_FALLBACK);
+  const rowOne = clientLogos.slice(0, Math.ceil(clientLogos.length / 2));
+  const rowTwo = clientLogos.slice(Math.ceil(clientLogos.length / 2));
 
   return (
     <section id="clients" className="relative py-28 bg-[#F4ECE3] border-y border-[#D7C3B1]/60 overflow-hidden">
@@ -97,14 +71,14 @@ export default function ClientShowcase() {
 
         {/* Row 1: Leftward moving infinite marquee */}
         <div className="flex animate-marquee-left gap-4 items-center">
-          {[...ROW_ONE, ...ROW_ONE].map((client, index) => (
+          {[...rowOne, ...rowOne].map((client, index) => (
             <div
               key={`r1-${client.id}-${index}`}
               className="flex-shrink-0 flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-white border border-[#D7C3B1]/90 hover:border-[#520000] shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.03] group min-w-[240px] sm:min-w-[270px]"
             >
               <div className="w-12 h-12 rounded-xl bg-[#FAF6F0] border border-[#D7C3B1]/60 p-1 flex items-center justify-center shrink-0 overflow-hidden group-hover:border-[#520000]/40 transition-colors">
                 <Image
-                  src={client.file}
+                  src={client.logoUrl}
                   alt={client.name}
                   width={46}
                   height={46}
@@ -125,14 +99,14 @@ export default function ClientShowcase() {
 
         {/* Row 2: Rightward moving infinite marquee */}
         <div className="flex animate-marquee-right gap-4 items-center">
-          {[...ROW_TWO, ...ROW_TWO].map((client, index) => (
+          {[...rowTwo, ...rowTwo].map((client, index) => (
             <div
               key={`r2-${client.id}-${index}`}
               className="flex-shrink-0 flex items-center gap-3.5 px-4 py-2.5 rounded-2xl bg-white border border-[#D7C3B1]/90 hover:border-[#520000] shadow-sm hover:shadow-md transition-all duration-300 hover:scale-[1.03] group min-w-[240px] sm:min-w-[270px]"
             >
               <div className="w-12 h-12 rounded-xl bg-[#FAF6F0] border border-[#D7C3B1]/60 p-1 flex items-center justify-center shrink-0 overflow-hidden group-hover:border-[#520000]/40 transition-colors">
                 <Image
-                  src={client.file}
+                  src={client.logoUrl}
                   alt={client.name}
                   width={46}
                   height={46}

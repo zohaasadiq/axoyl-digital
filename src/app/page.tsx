@@ -50,6 +50,9 @@ export default function Home() {
       {/* Section 5: Services (Social Media Management, Branding & Designing, Video Editing, Paid Ads, PR & Influencer Marketing, Personal Branding, Email Marketing) */}
       <HomeServicesSection onOpenQuote={handleOpenQuote} />
 
+      {/* Founder direct booking call-out */}
+      <FounderCallSection onOpenBooking={() => handleOpenQuote("Portfolio Consultation")} />
+
       {/* Section 6: Best pictures and videos from drive */}
       <DriveMediaSection />
 
@@ -58,9 +61,6 @@ export default function Home() {
 
       {/* Section 8: Map (Global Reach from Pakistan) */}
       <WhereWeWorkMapSection />
-
-      {/* Founder direct booking call-out */}
-      <FounderCallSection onOpenBooking={() => handleOpenQuote("Portfolio Consultation")} />
 
       {/* Free Social Media Audit Callout */}
       <AuditCalloutSection onOpenAudit={handleOpenAudit} />

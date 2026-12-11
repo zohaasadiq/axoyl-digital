@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { X, Sparkles, Send, CheckCircle2, MessageCircle, Loader2, Clock } from "lucide-react";
-import { EXACT_CONTACT } from "@/lib/data";
+import { CONTACT_INFO_FALLBACK } from "@/lib/data";
+import { useContactInfo } from "@/lib/hooks/useSiteContent";
 
 export interface QuoteModalProps {
   isOpen: boolean;
@@ -36,6 +37,7 @@ export default function QuoteModal({
   onClose,
   initialService = "Social media management",
 }: QuoteModalProps) {
+  const contact = useContactInfo(CONTACT_INFO_FALLBACK);
   const [selectedServices, setSelectedServices] = useState<string[]>([initialService]);
 
   // Form states
@@ -175,7 +177,7 @@ export default function QuoteModal({
     const text = encodeURIComponent(
       `Hello Esha & Axoyl team,\n\nI just requested a Free Social Media Audit for my brand:\n\n• Name: ${name || "N/A"}\n• Brand: ${brand || "N/A"}\n• Handle/URL: ${handle || "N/A"}\n• Services: ${selectedServices.join(", ") || "General Inquiry"}\n\nLooking forward to hearing from you within 48 hours!`
     );
-    window.open(`https://wa.me/${EXACT_CONTACT.whatsappNumber}?text=${text}`, "_blank");
+    window.open(`https://wa.me/${contact.whatsappNumber}?text=${text}`, "_blank");
   };
 
   return (

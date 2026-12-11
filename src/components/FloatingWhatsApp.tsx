@@ -2,10 +2,12 @@
 
 import React from "react";
 import { MessageCircle } from "lucide-react";
-import { EXACT_CONTACT } from "@/lib/data";
+import { CONTACT_INFO_FALLBACK } from "@/lib/data";
+import { useContactInfo } from "@/lib/hooks/useSiteContent";
 
 export default function FloatingWhatsApp() {
-  const whatsappUrl = `https://wa.me/${EXACT_CONTACT.whatsappNumber}?text=${encodeURIComponent(
+  const contact = useContactInfo(CONTACT_INFO_FALLBACK);
+  const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     "Hi Esha, I found Axoyl Digital online and would love to chat about growing our brand."
   )}`;
 

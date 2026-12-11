@@ -3,9 +3,10 @@
 import React from "react";
 import { Star, Quote, CheckCircle2 } from "lucide-react";
 import { EXACT_TESTIMONIALS } from "@/lib/data";
+import { useTestimonials } from "@/lib/hooks/useSiteContent";
 
 export default function RowTestimonialsSection() {
-  const testimonials = EXACT_TESTIMONIALS.slice(0, 6);
+  const testimonials = useTestimonials(EXACT_TESTIMONIALS).slice(0, 6);
   // Duplicate for seamless infinite loop
   const marqueeItems = [...testimonials, ...testimonials];
 

@@ -4,9 +4,10 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { CLIENT_CASE_STUDIES } from "@/lib/data";
+import { CLIENT_CASE_STUDIES, type ClientCaseStudy } from "@/lib/data";
+import { useProjects } from "@/lib/hooks/useSiteContent";
 
-function PortfolioCard({ study }: { study: (typeof CLIENT_CASE_STUDIES)[number] }) {
+function PortfolioCard({ study }: { study: ClientCaseStudy }) {
   return (
     <Link href={`/portfolio/${study.id}`} className="group block">
       <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#140202] border border-[#D7C3B1]">
@@ -35,6 +36,8 @@ function PortfolioCard({ study }: { study: (typeof CLIENT_CASE_STUDIES)[number] 
 }
 
 export default function PortfolioShowcase() {
+  const projects = useProjects(CLIENT_CASE_STUDIES);
+
   return (
     <section className="py-20 sm:py-24 bg-[#FAF6F0] text-[#140202]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,7 +60,7 @@ export default function PortfolioShowcase() {
 
           {/* Scrolling card grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-14">
-            {CLIENT_CASE_STUDIES.map((study) => (
+            {projects.map((study) => (
               <PortfolioCard key={study.id} study={study} />
             ))}
           </div>

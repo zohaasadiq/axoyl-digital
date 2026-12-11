@@ -98,7 +98,7 @@ export default function ViralShowcase() {
               </div>
               <div className="relative h-72 sm:h-96 md:h-[480px] w-full rounded-2xl overflow-hidden border border-[#D7C3B1] bg-black">
                 <Image
-                  src="/work/slide_17.png"
+                  src="https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_17.png"
                   alt="Reels and short-form video performance"
                   fill
                   className="object-contain"
@@ -126,7 +126,7 @@ export default function ViralShowcase() {
 
             <div className="relative h-72 sm:h-96 md:h-[480px] w-full rounded-2xl overflow-hidden border border-[#D7C3B1] bg-black">
               <Image
-                src="/work/slide_18.png"
+                src="https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_18.png"
                 alt="Before and after analytics comparison"
                 fill
                 className="object-contain"
@@ -153,7 +153,7 @@ export default function ViralShowcase() {
 
             <div className="relative h-72 sm:h-96 md:h-[480px] w-full rounded-2xl overflow-hidden border border-[#D7C3B1] bg-black">
               <Image
-                src="/work/slide_21.png"
+                src="https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_21.png"
                 alt="Clientele feedback snippets"
                 fill
                 className="object-contain"

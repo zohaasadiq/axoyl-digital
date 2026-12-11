@@ -14,7 +14,7 @@
     "budget": "N/A",
     "message": "",
     "ip": "::1",
-    "status": "new",
+    "status": "contacted",
     "routedTo": [
       "data/leads.json",
       "data/Axoyl_Forms_Master_Spreadsheet.csv",
@@ -63,7 +63,7 @@
     "budget": "N/A",
     "message": "",
     "ip": "::1",
-    "status": "new",
+    "status": "contacted",
     "routedTo": [
       "data/leads.json",
       "data/Axoyl_Forms_Master_Spreadsheet.csv",
@@ -86,7 +86,7 @@
     "budget": "N/A",
     "message": "",
     "ip": "::1",
-    "status": "new",
+    "status": "contacted",
     "routedTo": [
       "data/leads.json",
       "data/Axoyl_Forms_Master_Spreadsheet.csv",
@@ -110,7 +110,7 @@
     "budget": "$1,000 - $2,500 / mo",
     "message": "hello world",
     "ip": "::1",
-    "status": "new",
+    "status": "contacted",
     "routedTo": [
       "data/leads.json",
       "data/Axoyl_Forms_Master_Spreadsheet.csv",

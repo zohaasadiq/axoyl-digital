@@ -3,37 +3,46 @@
 import React from "react";
 import { Mail, MessageCircle, ArrowUpRight } from "lucide-react";
 import { InstagramIcon } from "@/components/Icons";
-import { EXACT_CONTACT } from "@/lib/data";
+import { CONTACT_INFO_FALLBACK, SOCIAL_LINKS_FALLBACK } from "@/lib/data";
+import { useContactInfo, useSocialLinks } from "@/lib/hooks/useSiteContent";
 
 interface ContactSectionProps {
   onOpenAudit: () => void;
 }
 
-const CONTACT_METHODS = [
-  {
-    label: "Phone / WhatsApp",
-    value: EXACT_CONTACT.phone,
-    href: `https://wa.me/${EXACT_CONTACT.whatsappNumber}?text=Hi%20Axoyl%20Digital,%20I'd%20like%20to%20discuss%20services%20for%20my%20brand.`,
-    icon: MessageCircle,
-    external: true,
-  },
-  {
-    label: "Direct Email",
-    value: EXACT_CONTACT.email,
-    href: `mailto:${EXACT_CONTACT.email}`,
-    icon: Mail,
-    external: false,
-  },
-  {
-    label: "Instagram",
-    value: `@${EXACT_CONTACT.instagram}`,
-    href: `https://instagram.com/${EXACT_CONTACT.instagram}`,
-    icon: InstagramIcon,
-    external: true,
-  },
-];
-
 export default function ContactSection({ onOpenAudit }: ContactSectionProps) {
+  const contact = useContactInfo(CONTACT_INFO_FALLBACK);
+  const socialLinks = useSocialLinks(SOCIAL_LINKS_FALLBACK);
+  const instagram = socialLinks.find((s) => s.platform === "instagram");
+
+  const contactMethods = [
+    {
+      label: "Phone / WhatsApp",
+      value: contact.phone,
+      href: `https://wa.me/${contact.whatsappNumber}?text=Hi%20Axoyl%20Digital,%20I'd%20like%20to%20discuss%20services%20for%20my%20brand.`,
+      icon: MessageCircle,
+      external: true,
+    },
+    {
+      label: "Direct Email",
+      value: contact.email,
+      href: `mailto:${contact.email}`,
+      icon: Mail,
+      external: false,
+    },
+    ...(instagram
+      ? [
+          {
+            label: "Instagram",
+            value: `@${instagram.handle}`,
+            href: instagram.url,
+            icon: InstagramIcon,
+            external: true,
+          },
+        ]
+      : []),
+  ];
+
   return (
     <section id="contact" className="relative pt-40 sm:pt-48 pb-20 sm:pb-24 bg-[#FAF6F0]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
@@ -45,7 +54,7 @@ export default function ContactSection({ onOpenAudit }: ContactSectionProps) {
         </h2>
 
         <div className="rounded-3xl overflow-hidden border border-[#FAF6F0]/15 bg-[#520000] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#FAF6F0]/15 mb-10 shadow-[0_20px_50px_rgba(82,0,0,0.15)]">
-          {CONTACT_METHODS.map((method) => (
+          {contactMethods.map((method) => (
             <a
               key={method.label}
               href={method.href}

@@ -11,7 +11,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import CookieBanner from "@/components/CookieBanner";
 import QuoteModal from "@/components/QuoteModal";
 import AuditCalloutSection from "@/components/AuditCalloutSection";
-import { CLIENT_CASE_STUDIES } from "@/lib/data";
+import { CLIENT_CASE_STUDIES, type ClientCaseStudy } from "@/lib/data";
 
 type GalleryItem = { type: "image" | "video"; src: string };
 
@@ -67,15 +67,39 @@ export default function CaseStudyPage() {
   const params = useParams<{ slug: string }>();
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [projects, setProjects] = useState<ClientCaseStudy[]>(CLIENT_CASE_STUDIES);
+  const [loaded, setLoaded] = useState(false);
 
-  const index = CLIENT_CASE_STUDIES.findIndex((s) => s.id === params.slug);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/projects")
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data: ClientCaseStudy[]) => {
+        if (!cancelled) setProjects(data);
+      })
+      .catch(() => {
+        // keep the fallback list
+      })
+      .finally(() => {
+        if (!cancelled) setLoaded(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
-  if (index === -1) {
+  const index = projects.findIndex((s) => s.id === params.slug);
+
+  if (loaded && index === -1) {
     notFound();
   }
 
-  const study = CLIENT_CASE_STUDIES[index];
-  const nextStudy = CLIENT_CASE_STUDIES[(index + 1) % CLIENT_CASE_STUDIES.length];
+  if (!loaded && index === -1) {
+    return null;
+  }
+
+  const study = projects[index];
+  const nextStudy = projects[(index + 1) % projects.length];
 
   // Use a different image than the portfolio listing's cover photo (images[0])
   // so the detail page doesn't repeat the same shot as its own hero.

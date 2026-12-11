@@ -3,14 +3,16 @@
 import React from "react";
 import Image from "next/image";
 import { MessageCircle, ArrowUpRight } from "lucide-react";
-import { EXACT_CONTACT } from "@/lib/data";
+import { CONTACT_INFO_FALLBACK } from "@/lib/data";
+import { useContactInfo } from "@/lib/hooks/useSiteContent";
 
 interface FounderCallProps {
   onOpenBooking: () => void;
 }
 
 export function FounderCallCard({ onOpenBooking }: FounderCallProps) {
-  const whatsappUrl = `https://wa.me/${EXACT_CONTACT.whatsappNumber}?text=${encodeURIComponent(
+  const contact = useContactInfo(CONTACT_INFO_FALLBACK);
+  const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     "Hi Esha, I'd like to book a 20-minute call to discuss my brand's social media."
   )}`;
 
@@ -19,7 +21,7 @@ export function FounderCallCard({ onOpenBooking }: FounderCallProps) {
       <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 text-center sm:text-left">
         <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-[#520000] shrink-0 shadow-md">
           <Image
-            src="/team/esha-chatha-avatar.jpg"
+            src="https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/esha-chatha-avatar.jpg"
             alt="Esha - Founder Axoyl Digital"
             fill
             className="object-cover"

@@ -3,23 +3,25 @@
 import React, { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Quote, Star, CheckCircle } from "lucide-react";
 import { EXACT_TESTIMONIALS } from "@/lib/data";
+import { useTestimonials } from "@/lib/hooks/useSiteContent";
 
 export default function TestimonialsSection() {
+  const testimonials = useTestimonials(EXACT_TESTIMONIALS);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const current = EXACT_TESTIMONIALS[currentIndex];
+  const current = testimonials[currentIndex] ?? testimonials[0];
 
   const handleNext = () => {
     if (isAnimating) return;
     setIsAnimating(true);
-    setCurrentIndex((prev) => (prev + 1) % EXACT_TESTIMONIALS.length);
+    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
   const handlePrev = () => {
     if (isAnimating) return;
     setIsAnimating(true);
-    setCurrentIndex((prev) => (prev - 1 + EXACT_TESTIMONIALS.length) % EXACT_TESTIMONIALS.length);
+    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
   useEffect(() => {
@@ -66,7 +68,7 @@ export default function TestimonialsSection() {
                   0{currentIndex + 1}
                 </span>
                 <span className="text-xs font-bold text-[#5A4842] tracking-widest uppercase">
-                  / 0{EXACT_TESTIMONIALS.length}
+                  / 0{testimonials.length}
                 </span>
               </div>
 
@@ -93,7 +95,7 @@ export default function TestimonialsSection() {
 
             {/* Quick Testimonial Selectors */}
             <div className="hidden sm:flex flex-wrap gap-2 mt-8">
-              {EXACT_TESTIMONIALS.map((t, idx) => (
+              {testimonials.map((t, idx) => (
                 <button
                   key={t.id}
                   onClick={() => setCurrentIndex(idx)}

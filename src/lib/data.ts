@@ -10,10 +10,43 @@ export interface Testimonial {
 }
 
 export interface TeamMember {
+  id: number;
   name: string;
   role: string;
   tag: string;
   image: string;
+  bioIntro: string;
+  bioBody: string;
+  isFounder: boolean;
+}
+
+export interface ContactInfo {
+  phone: string;
+  whatsappNumber: string;
+  email: string;
+  founderEmail: string;
+  address: string;
+}
+
+export interface SocialLink {
+  id: number;
+  platform: string;
+  handle: string;
+  url: string;
+}
+
+export interface HeroSlide {
+  id: number;
+  type: "image" | "video";
+  url: string;
+  caption: string;
+}
+
+export interface ClientLogo {
+  id: number;
+  name: string;
+  sector: string;
+  logoUrl: string;
 }
 
 export interface IndustryPortfolio {
@@ -138,7 +171,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "We manage 360 marketing services and PR for restaurants to fill their tables with customers.",
     clientCallout: "Fill tables with customers through 360° marketing & PR",
-    slideImage: "/work/slide_5.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_5.png",
     pageNumber: 5,
   },
   {
@@ -148,7 +181,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "We helped Event and catering business to grow their brand through content planning, posting, and engagement-driven SMM. We manages the big names in catering like HESTIA HARLOW.",
     clientCallout: "HESTIA HARLOW (Luxury Event & Catering)",
-    slideImage: "/work/slide_6.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_6.png",
     pageNumber: 6,
   },
   {
@@ -158,7 +191,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "We build and support software solutions for businesses, streamlining operations and helping teams work smarter with reliable technology.",
     clientCallout: "Streamlining operations & reliable B2B authority",
-    slideImage: "/work/slide_7.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_7.png",
     pageNumber: 7,
   },
   {
@@ -168,7 +201,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "We manage skincare, beauty, and organic brands' content channels end-to-end, creating consistent content and a strong brand presence to boost reach, engagement, and customer loyalty.",
     clientCallout: "ER Organics · End-to-end consistent channel presence",
-    slideImage: "/work/slide_8.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_8.png",
     pageNumber: 8,
   },
   {
@@ -178,7 +211,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "We manage content channels for service-based businesses like travel agencies, consultancy firms, and more, creating impactful content and a cohesive brand image to drive visibility, engagement, and client inquiries.",
     clientCallout: "Driving visibility, engagement, and client inquiries",
-    slideImage: "/work/slide_9.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_9.png",
     pageNumber: 9,
   },
   {
@@ -188,7 +221,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "We specialize in managing social media for aesthetic clinics, creating visually stunning and engaging content that strengthens brand presence. We have worked with brands like AurSkin & Sarivaa Aesthetics.",
     clientCallout: "AurSkin & Sarivaa Aesthetics",
-    slideImage: "/work/slide_10.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_10.png",
     pageNumber: 10,
   },
   {
@@ -198,7 +231,7 @@ export const INDUSTRY_PORTFOLIOS: IndustryPortfolio[] = [
     description:
       "Strategic thought-leadership, personal narrative development, and executive profile management to turn founders and leaders into recognized industry voices.",
     clientCallout: "Executive personal branding & founder authority",
-    slideImage: "/work/slide_11.png",
+    slideImage: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_11.png",
     pageNumber: 11,
   },
 ];
@@ -214,7 +247,7 @@ export const INFLUENCER_SECTION = {
     { country: "USA", flag: "🇺🇸", detail: "Influencer Roster USA" },
     { country: "UAE", flag: "🇦🇪", detail: "Influencer Roster UAE" },
   ],
-  slides: ["/work/slide_12.png", "/work/slide_13.png", "/work/slide_14.png", "/work/slide_15.png"],
+  slides: ["https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_12.png", "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_13.png", "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_14.png", "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_15.png"],
 };
 
 // Page 16: Engagements & Community Management
@@ -222,7 +255,7 @@ export const ENGAGEMENT_SECTION = {
   title: "Engagements and Community Management",
   description:
     "Active DM communication, comment moderation, brand voice alignment, and organic audience nurturing that converts passive viewers into engaged brand champions.",
-  slide: "/work/slide_16.png",
+  slide: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/work/slide_16.png",
 };
 
 // Page 17: Exact Reel Metrics from Portfolio
@@ -307,58 +340,110 @@ export const EXACT_TESTIMONIALS: Testimonial[] = [
 // Page 22: Exact Team Members from Portfolio
 export const EXACT_TEAM: TeamMember[] = [
   {
+    id: 1,
     name: "Esha Rafaqat Chatha",
-    role: "Founder & Creative Director",
+    role: "Founder and Creative Director",
     tag: "Creative Leadership",
-    image: "/team/esha-chatha.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/1.png",
+    bioIntro:
+      "I built Axoyl around one belief: great marketing should bring real business growth to our clients.",
+    bioBody:
+      "Having worked with businesses across five international markets, I bring more than creative ideas to the table. I bring the vision, strategic thinking, and direction needed to turn ambitious business goals into a strong market presence and measurable growth. My focus is on building an agency that creates meaningful impact, not just good-looking campaigns.",
+    isFounder: true,
   },
   {
+    id: 2,
     name: "Shahzad Sheikh",
     role: "Design Team Lead",
     tag: "Design & Identity",
-    image: "/team/shahzad-sheikh.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/2.png",
+    bioIntro:
+      "One of Axoyl's longest-standing team members, Shahzad is the person behind bringing creative ideas to life.",
+    bioBody:
+      "With a strong understanding of visual direction and an eye for detail, he knows what makes a design work. From layouts and dimensions to formats and brand consistency, he makes sure every creative asset is thoughtfully executed and ready to make an impression.",
+    isFounder: false,
   },
   {
+    id: 3,
     name: "Hammad",
-    role: "Senior Business Developer",
+    role: "Business Developer",
     tag: "Business Development",
-    image: "/team/hammad.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/3.png",
+    bioIntro:
+      "Hammad focuses on finding new business opportunities and building relationships that create room for growth.",
+    bioBody:
+      "From connecting with potential clients to understanding their business needs and introducing the right marketing solutions, he plays an important role in expanding Axoyl's network and building partnerships that go beyond a single project.",
+    isFounder: false,
   },
   {
+    id: 4,
     name: "Anamta Ismail",
     role: "Social Media Manager",
     tag: "Axoyl Digital",
-    image: "/team/anamta-ismail.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/4.png",
+    bioIntro:
+      "Anamta leads Axoyl's social media team, bringing structure, strategy, and consistency to every project.",
+    bioBody:
+      "From developing content strategies and managing calendars to coordinating the team and maintaining brand standards, she makes sure every platform has a clear purpose. Her focus is on creating content that feels relevant, builds connections, and helps brands grow with intention.",
+    isFounder: false,
   },
   {
+    id: 5,
     name: "Shayan Saleem",
     role: "Senior Video Editor",
     tag: "Axoyl Digital",
-    image: "/team/shayan-saleem.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/5.png",
+    bioIntro:
+      "Shayan leads Axoyl's video editing with a mix of technical expertise and creative vision.",
+    bioBody:
+      "With strong command over Adobe After Effects, Premiere Pro, and CapCut, he transforms raw footage and creative concepts into polished visual stories. From engaging reels to professional brand videos, he brings ideas to life through editing that captures attention and keeps audiences watching.",
+    isFounder: false,
   },
   {
+    id: 6,
     name: "Fatima Batool",
     role: "Community Manager",
     tag: "Axoyl Digital",
-    image: "/team/fatima-batool.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/6.png",
+    bioIntro: "Fatima manages the conversations and connections surrounding our clients' brands.",
+    bioBody:
+      "From audience interactions and community engagement to maintaining a consistent brand voice, she makes sure every interaction feels genuine and meaningful. Her focus is on building stronger relationships, creating positive brand experiences, and turning followers into an active community.",
+    isFounder: false,
   },
   {
+    id: 7,
     name: "Bilal Zahid",
-    role: "Creative Designer & Editor",
+    role: "Creative Designer and Editor",
     tag: "Axoyl Digital",
-    image: "/team/bilal-zahid.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/7.png",
+    bioIntro: "Creative visual strategy at Axoyl is brought to life through Bilal's work.",
+    bioBody:
+      "With strong expertise in Adobe Photoshop, Illustrator, and video editing, he transforms brand ideas into polished graphics and engaging video content. Whether it's building a visual concept or editing a reel, he brings creativity and attention to detail to every project.",
+    isFounder: false,
   },
   {
+    id: 8,
     name: "Kashaf Maheen",
     role: "Account Manager",
     tag: "Axoyl Digital",
-    image: "/team/kashaf-maheen.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/8.png",
+    bioIntro:
+      "Kashaf works on building and managing personal brands, helping individuals establish a distinct voice and a credible online presence.",
+    bioBody:
+      "From brand positioning and content planning to developing strategies that reflect each individual's expertise, she turns ideas and professional experience into recognizable personal brands. Her focus is on creating a presence that feels authentic, consistent, and impactful.",
+    isFounder: false,
   },
   {
+    id: 9,
     name: "Zulqarnain",
     role: "Email Marketing Manager",
     tag: "Axoyl Digital",
-    image: "/team/zulqarnain.png",
+    image: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/team/9.png",
+    bioIntro:
+      "Zulqarnain handles the strategy behind keeping brands connected with their audiences through email marketing.",
+    bioBody:
+      "From campaign planning and automation to audience segmentation and lead nurturing, he focuses on delivering the right message to the right people. His approach is all about building stronger customer relationships, keeping audiences engaged, and turning communication into action.",
+    isFounder: false,
   },
 ];
 
@@ -387,11 +472,11 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "We gave Hestia Harlow a feed that feels like stepping into one of their gatherings: clean, minimal and quietly chic. We planned and ran their full seasonal calendar, from fall and Halloween to Thanksgiving and New Year. Each campaign was built around beautiful tablescapes, intimate events and the small details that make a moment worth sharing. We also handled their event and partner collaborations, so every season felt fresh but still unmistakably theirs.",
     images: [
-      "/images/drive/hestia-harlow/hestia-1.png",
-      "/images/drive/hestia-harlow/hestia-2.png",
-      "/images/drive/hestia-harlow/hestia-3.jpeg",
-      "/images/drive/hestia-harlow/hestia-4.jpeg",
-      "/images/drive/hestia-harlow/hestia-5.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/hestia-harlow/hestia-1.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/hestia-harlow/hestia-2.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/hestia-harlow/hestia-3.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/hestia-harlow/hestia-4.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/hestia-harlow/hestia-5.jpeg",
     ],
     stat: "Full Seasonal Calendar",
     category: "Events & Hospitality",
@@ -418,14 +503,14 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "LoomiTikka brings the flavours of Bahrain to Global Village, Dubai, and we gave it a look worth stopping for. We created everything you see on their feed: the designs, the food content and the visual identity that ties it together. We planned their Instagram and TikTok calendar, made content for their Sikka event, and produced delivery-ready visuals for Deliveroo and Careem. The result is a brand that looks as warm and bold online as the food tastes in person.",
     images: [
-      "/images/drive/loomi-tikka/loomi-1.png",
-      "/images/drive/loomi-tikka/loomi-2.png",
-      "/images/drive/loomi-tikka/loomi-3.png",
-      "/images/drive/loomi-tikka/loomi-4.png",
-      "/images/drive/loomi-tikka/loomi-5.png",
-      "/images/drive/loomi-tikka/loomi-6.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-1.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-2.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-3.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-4.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-5.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-6.png",
     ],
-    video: "/images/drive/loomi-tikka/loomi-video.mp4",
+    video: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/loomi-tikka/loomi-video.mp4",
     stat: "Global Village Dubai",
     category: "Food & Beverage",
     location: "Dubai, UAE · Global Village",
@@ -449,13 +534,13 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "ER Organics had clean skincare worth talking about, so we got the right people talking. We ran their full influencer marketing, from picking the creators to planning the campaigns and getting the content live. That included collaborations with well-known names like Aena Khan and Amna Shehzad, alongside a wider group of creators. Alongside the influencer work, we managed their social media end to end, so every campaign had a polished, trustworthy feed to land on.",
     images: [
-      "/images/drive/er-organics/er-1.jpeg",
-      "/images/drive/er-organics/er-2.jpeg",
-      "/images/drive/er-organics/er-3.jpeg",
-      "/images/drive/er-organics/er-4.jpeg",
-      "/images/drive/er-organics/er-5.jpeg",
-      "/images/drive/er-organics/er-6.jpeg",
-      "/images/drive/er-organics/er-7.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-1.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-2.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-3.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-4.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-5.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-6.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/er-organics/er-7.jpeg",
     ],
     stat: "Aena Khan & Top Creators",
     category: "Skincare & Wellness",
@@ -482,9 +567,9 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "Deco is a construction company in Kansas City, and we built their online presence the way they build everything else: solid, clean and made to last. We managed their social media, showing off finished projects, the craft behind them and the team doing the work. We also ran their paid ad campaigns to put Deco in front of the right homeowners and businesses across the city. Want the full results? DM us for the complete case study.",
     images: [
-      "/images/drive/dekco/dekco-1.jpeg",
-      "/images/drive/dekco/dekco-2.jpeg",
-      "/images/drive/dekco/dekco-3.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/dekco/dekco-1.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/dekco/dekco-2.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/dekco/dekco-3.jpeg",
     ],
     stat: "Kansas City Ad Reach",
     category: "Construction & Living",
@@ -509,15 +594,15 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "Skinsession is an aesthetic clinic in Sialkot, and we’re the team behind everything people see. We handle their creative direction and branding, and we create and design their content. We also run their social media and paid ads from start to finish, all under one vision. Every post, ad and visual follows the same calm, premium look, so the clinic online feels just like the experience inside it. It’s true 360° marketing: one team, one story.",
     images: [
-      "/images/drive/skinsation/skinsation-1.png",
-      "/images/drive/skinsation/skinsation-2.png",
-      "/images/drive/skinsation/skinsation-3.png",
-      "/images/drive/skinsation/skinsation-4.png",
-      "/images/drive/skinsation/skinsation-5.jpeg",
-      "/images/drive/skinsation/skinsation-6.jpeg",
-      "/images/drive/skinsation/skinsation-7.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-1.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-2.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-3.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-4.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-5.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-6.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-7.png",
     ],
-    video: "/images/drive/skinsation/skinsation-video.mp4",
+    video: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/skinsation/skinsation-video.mp4",
     stat: "360° Clinic Presence",
     category: "Aesthetic Clinic",
     location: "Sialkot, Pakistan",
@@ -543,12 +628,12 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "Fly Seekers is a travel agency in Dubai, and we gave them a social presence that makes people want to pack a bag. We shaped their branding, designed their visuals and ran their social media. The feed feels bright, trustworthy and full of wanderlust. Every post was made to do two jobs: show the destination, and make it easy to book with Fly Seekers.",
     images: [
-      "/images/drive/flyseeker/flyseeker-3.png",
-      "/images/drive/flyseeker/flyseeker-1.png",
-      "/images/drive/flyseeker/flyseeker-2.png",
-      "/images/drive/flyseeker/flyseeker-4.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/flyseeker/flyseeker-3.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/flyseeker/flyseeker-1.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/flyseeker/flyseeker-2.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/flyseeker/flyseeker-4.png",
     ],
-    video: "/images/drive/flyseeker/flyseeker-video.mp4",
+    video: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/flyseeker/flyseeker-video.mp4",
     stat: "Dubai Travel Inquiries",
     category: "Travel & Hospitality",
     location: "Dubai, United Arab Emirates",
@@ -572,12 +657,12 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "TOEBEANSTERS is a plush toy brand, and we helped bring its characters to life. We designed the characters, each with a look and personality of its own, then animated them for social media so they could move, play and win people over on screen. The result is a cast of characters that feels as soft and lovable online as the toys do in your hands.",
     images: [
-      "/images/drive/toebeansters/toebeansters-1.png",
-      "/images/drive/toebeansters/toebeansters-2.jpeg",
-      "/images/drive/toebeansters/toebeansters-3.jpeg",
-      "/images/drive/toebeansters/toebeansters-4.jpeg",
-      "/images/drive/toebeansters/toebeansters-5.jpeg",
-      "/images/drive/toebeansters/toebeansters-6.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/toebeansters/toebeansters-1.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/toebeansters/toebeansters-2.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/toebeansters/toebeansters-3.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/toebeansters/toebeansters-4.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/toebeansters/toebeansters-5.jpeg",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/toebeansters/toebeansters-6.jpeg",
     ],
     stat: "Character Animation",
     category: "Brand Design & Toys",
@@ -602,11 +687,11 @@ export const CLIENT_CASE_STUDIES: ClientCaseStudy[] = [
     description:
       "NSG works in roofing and insurance, a field where trust has to come fast. We designed their ad creatives: clear, confident visuals made to stop the scroll and get homeowners to act. Every creative was built for performance, with strong headlines, clean layouts and one simple message per ad, ready for NSG to launch across their campaigns.",
     images: [
-      "/images/drive/nsg/nsg-1.png",
-      "/images/drive/nsg/nsg-2.png",
-      "/images/drive/nsg/nsg-3.png",
-      "/images/drive/nsg/nsg-4.png",
-      "/images/drive/nsg/nsg-5.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/nsg/nsg-1.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/nsg/nsg-2.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/nsg/nsg-3.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/nsg/nsg-4.png",
+      "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/drive/nsg/nsg-5.png",
     ],
     stat: "High-CTR Creatives",
     category: "Performance Ads",
@@ -639,6 +724,109 @@ export const EXACT_CONTACT = {
   founderEmail: "hello@axoyldigital.com",
   address: "13-D Commercial, Valencia Town, Lahore",
 };
+
+export const CONTACT_INFO_FALLBACK: ContactInfo = {
+  phone: EXACT_CONTACT.phone,
+  whatsappNumber: EXACT_CONTACT.whatsappNumber,
+  email: EXACT_CONTACT.email,
+  founderEmail: EXACT_CONTACT.founderEmail,
+  address: EXACT_CONTACT.address,
+};
+
+export const SOCIAL_LINKS_FALLBACK: SocialLink[] = [
+  {
+    id: 1,
+    platform: "instagram",
+    handle: EXACT_CONTACT.instagram,
+    url: `https://instagram.com/${EXACT_CONTACT.instagram}`,
+  },
+  {
+    id: 2,
+    platform: "linkedin",
+    handle: EXACT_CONTACT.linkedin,
+    url: `https://linkedin.com/company/${EXACT_CONTACT.linkedin}`,
+  },
+];
+
+export const HERO_SLIDES_FALLBACK: HeroSlide[] = [
+  { id: 1, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/dekco-1.jpeg", caption: "Dekco" },
+  { id: 2, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/dekco-2.jpeg", caption: "Dekco" },
+  { id: 3, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/dekco-3.jpeg", caption: "Dekco" },
+  { id: 4, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-1.jpeg", caption: "ER Organics" },
+  { id: 5, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-2.jpeg", caption: "ER Organics" },
+  { id: 6, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-3.jpeg", caption: "ER Organics" },
+  { id: 7, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-4.jpeg", caption: "ER Organics" },
+  { id: 8, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-5.jpeg", caption: "ER Organics" },
+  { id: 9, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-6.jpeg", caption: "ER Organics" },
+  { id: 10, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/er-7.jpeg", caption: "ER Organics" },
+  { id: 11, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/flyseeker-1.png", caption: "Flyseeker" },
+  { id: 12, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/flyseeker-2.png", caption: "Flyseeker" },
+  { id: 13, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/flyseeker-3.png", caption: "Flyseeker" },
+  { id: 14, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/flyseeker-4.png", caption: "Flyseeker" },
+  { id: 15, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/hestia-1.png", caption: "Hestia" },
+  { id: 16, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/hestia-2.png", caption: "Hestia" },
+  { id: 17, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/hestia-3.jpeg", caption: "Hestia" },
+  { id: 18, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/hestia-4.jpeg", caption: "Hestia" },
+  { id: 19, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/hestia-5.jpeg", caption: "Hestia" },
+  { id: 20, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/loomi-1.png", caption: "Loomi" },
+  { id: 21, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/loomi-2.png", caption: "Loomi" },
+  { id: 22, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/loomi-3.png", caption: "Loomi" },
+  { id: 23, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/loomi-4.png", caption: "Loomi" },
+  { id: 24, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/loomi-5.png", caption: "Loomi" },
+  { id: 25, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/loomi-6.png", caption: "Loomi" },
+  { id: 26, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/nsg-1.png", caption: "NSG" },
+  { id: 27, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/nsg-2.png", caption: "NSG" },
+  { id: 28, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/nsg-3.png", caption: "NSG" },
+  { id: 29, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/nsg-4.png", caption: "NSG" },
+  { id: 30, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/nsg-5.png", caption: "NSG" },
+  { id: 31, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-1.png", caption: "Skinsation" },
+  { id: 32, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-2.png", caption: "Skinsation" },
+  { id: 33, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-3.png", caption: "Skinsation" },
+  { id: 34, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-4.png", caption: "Skinsation" },
+  { id: 35, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-5.jpeg", caption: "Skinsation" },
+  { id: 36, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-6.jpeg", caption: "Skinsation" },
+  { id: 37, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/skinsation-7.png", caption: "Skinsation" },
+  { id: 38, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/toebeansters-1.png", caption: "Toebeansters" },
+  { id: 39, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/toebeansters-2.jpeg", caption: "Toebeansters" },
+  { id: 40, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/toebeansters-3.jpeg", caption: "Toebeansters" },
+  { id: 41, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/toebeansters-4.jpeg", caption: "Toebeansters" },
+  { id: 42, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/toebeansters-5.jpeg", caption: "Toebeansters" },
+  { id: 43, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/toebeansters-6.jpeg", caption: "Toebeansters" },
+  { id: 44, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/zamzam-1.png", caption: "Zamzam" },
+  { id: 45, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/zamzam-2.png", caption: "Zamzam" },
+  { id: 46, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/zamzam-3.png", caption: "Zamzam" },
+  { id: 47, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/zamzam-4.png", caption: "Zamzam" },
+  { id: 48, type: "image", url: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/images/hero-carousel/zamzam-5.png", caption: "Zamzam" },
+
+];
+
+export const CLIENT_LOGOS_FALLBACK: ClientLogo[] = [
+
+  { id: 1, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_5.png", name: "Hestia Harlow", sector: "Luxury Catering (USA)" },
+  { id: 2, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_22.png", name: "ER Organics", sector: "Clean Skincare & Beauty" },
+  { id: 3, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_14.png", name: "Sarivaa Aesthetics", sector: "Aesthetic Clinic (UK)" },
+  { id: 4, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_4.png", name: "Kaked Bakery", sector: "Artisanal Vegan Pastry" },
+  { id: 5, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_9.png", name: "Labusa Travel", sector: "Luxury Travel & Tours" },
+  { id: 6, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_7.png", name: "Salubrity Organics", sector: "Organic Skincare" },
+  { id: 7, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_10.png", name: "Shark Sports", sector: "Combat Sports & Fitness" },
+  { id: 8, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_11.png", name: "The Palm Dubai", sector: "Luxury Hospitality" },
+  { id: 9, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_21.png", name: "Spogen Athletics", sector: "Activewear & Gear" },
+  { id: 10, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_24.png", name: "The London Store UK", sector: "British Fashion Retail" },
+  { id: 11, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_16.png", name: "Circle Coffee Co.", sector: "Artisan Coffee Roasters" },
+  { id: 12, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_20.png", name: "AurSkin Clinic", sector: "Dermatology & Clinic" },
+  { id: 13, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_18.png", name: "Devccelator", sector: "Venture & Tech Lab" },
+  { id: 14, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_12.png", name: "G Invokers", sector: "Digital & Gaming" },
+  { id: 15, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_13.png", name: "Alphas Aura", sector: "Performance Lifestyle" },
+  { id: 16, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_2.png", name: "Alphas Core", sector: "Creator & Apparel" },
+  { id: 17, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_1.png", name: "Apex Taurus", sector: "Athletic & Energy" },
+  { id: 18, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_3.png", name: "CodeCurly Studio", sector: "Digital Product Lab" },
+  { id: 19, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_8.png", name: "er Organics Pure", sector: "Botanical Formulations" },
+  { id: 20, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_15.png", name: "Vertex Kinetic", sector: "Creative Production" },
+  { id: 21, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_19.png", name: "Salubrity Botanics", sector: "Holistic Skin Health" },
+  { id: 22, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_23.png", name: "G-Organics Glow", sector: "Natural Cosmetics" },
+  { id: 23, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_25.png", name: "WIM Codex", sector: "Web3 & Entertainment" },
+  { id: 24, logoUrl: "https://wfv0qvfw1xqznbso.public.blob.vercel-storage.com/clients/client_6.png", name: "Circle Festive", sector: "Seasonal Retail" },
+];
 
 export const AGENCY_INFO = {
   name: "Axoyl Digital",

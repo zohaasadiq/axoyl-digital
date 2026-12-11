@@ -93,9 +93,16 @@ const METRICS: MetricProps[] = [
   { targetValue: 2019, startValue: 2009, label: "Founded", icon: CalendarCheck },
 ];
 
+const GRID_COLS_BY_COUNT: Record<number, string> = {
+  2: "grid-cols-2",
+  3: "grid-cols-2 sm:grid-cols-3",
+  4: "grid-cols-2 lg:grid-cols-4",
+};
+
 export function StatLedger({ metrics = METRICS }: { metrics?: MetricProps[] }) {
+  const gridCols = GRID_COLS_BY_COUNT[metrics.length] ?? "grid-cols-2 lg:grid-cols-4";
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div className={`grid ${gridCols} gap-3 sm:gap-4`}>
       {metrics.map((metric) => (
         <AnimatedMetric key={metric.label} {...metric} />
       ))}
