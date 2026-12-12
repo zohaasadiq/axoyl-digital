@@ -109,8 +109,8 @@ export default function FounderNote() {
                         strokeLinecap="round"
                         pathLength={1}
                         strokeDasharray="1"
-                        strokeDashoffset={inView ? 0 : 1}
-                        style={{ transition: "stroke-dashoffset 1.4s ease-out 0.6s" }}
+                        strokeDashoffset={1}
+                        className={inView ? "animate-signature-draw motion-reduce:animate-none motion-reduce:[stroke-dashoffset:0]" : ""}
                       />
                     </svg>
                     <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#5A4842]">

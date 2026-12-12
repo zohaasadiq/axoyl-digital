@@ -40,11 +40,17 @@ const config: Config = {
       },
       animation: {
         "marquee-left": "marquee-left 35s linear infinite",
+        "signature-draw": "signature-draw 4s ease-in-out infinite",
         "marquee-right": "marquee-right 35s linear infinite",
         "fade-in": "fadeIn 0.6s ease-out forwards",
         "pulse-subtle": "pulseSubtle 3s ease-in-out infinite",
       },
       keyframes: {
+        "signature-draw": {
+          "0%": { strokeDashoffset: "1" },
+          "40%, 70%": { strokeDashoffset: "0" },
+          "100%": { strokeDashoffset: "-1" },
+        },
         "marquee-left": {
           "0%": { transform: "translateX(0%)" },
           "100%": { transform: "translateX(-50%)" },
