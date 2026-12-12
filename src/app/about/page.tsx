@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import QuoteModal from "@/components/QuoteModal";
 import TeamGrid, { FounderSpotlight } from "@/components/TeamGrid";
+import FounderNote from "@/components/FounderNote";
 import { CONTACT_INFO_FALLBACK } from "@/lib/data";
 import { useContactInfo } from "@/lib/hooks/useSiteContent";
 import {
@@ -204,6 +205,9 @@ export default function AboutPage() {
           );
         })}
       </section>
+
+      {/* A note from our founder */}
+      <FounderNote />
 
       {/* Founder spotlight: prominent, Esha only */}
       <FounderSpotlight onOpenBooking={() => setIsQuoteModalOpen(true)} />
