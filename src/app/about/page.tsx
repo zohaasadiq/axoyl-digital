@@ -158,12 +158,12 @@ export default function AboutPage() {
               key={section.heading}
               className={`border-b border-[#D7C3B1]/50 ${tinted ? "bg-[#F4ECE3]" : "bg-white"}`}
             >
-              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#140202] tracking-tight mb-6 max-w-2xl">
+              <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-0 py-16 sm:py-20">
+                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#140202] tracking-tight mb-6">
                   {section.heading}
                 </h2>
 
-                <div className="space-y-4 max-w-2xl">
+                <div className="space-y-4">
                   {section.paragraphs.map((p, pIdx) => (
                     <p key={pIdx} className="text-sm sm:text-base text-[#5A4842] leading-relaxed">
                       {p}
@@ -172,7 +172,7 @@ export default function AboutPage() {
                 </div>
 
                 {section.bullets && (
-                  <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+                  <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {section.bullets.map((bullet) => {
                       const BulletIcon = bullet.icon;
                       return (
@@ -196,7 +196,7 @@ export default function AboutPage() {
                 )}
 
                 {section.closing && (
-                  <p className="mt-6 text-sm sm:text-base text-[#5A4842] leading-relaxed max-w-2xl">
+                  <p className="mt-6 text-sm sm:text-base text-[#5A4842] leading-relaxed">
                     {section.closing}
                   </p>
                 )}
