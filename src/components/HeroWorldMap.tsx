@@ -112,12 +112,12 @@ export default function HeroWorldMap() {
   const [activeDestination, setActiveDestination] = useState<string | null>(null);
 
   return (
-    <div className="w-full mb-12 rounded-3xl bg-[#F6F0E9] border border-[#D7C3B1] shadow-[0_12px_40px_rgba(83,0,0,0.06)] overflow-hidden">
+    <div className="w-full mb-12 rounded-3xl bg-[#F6F0E9] border border-[#D7C3B1] shadow-[0_12px_40px_rgba(82,0,0,0.06)] overflow-hidden">
       {/* Top Header Strip: Requested #F6F0E9 Background */}
       <div className="px-6 sm:px-8 py-5 border-b border-[#D7C3B1] flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#F6F0E9]">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#530000]/25 text-[#530000] text-[10px] font-bold uppercase tracking-wider mb-1.5 shadow-2xs">
-            <Globe className="w-3 h-3 text-[#530000]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#520000]/25 text-[#520000] text-[10px] font-bold uppercase tracking-wider mb-1.5 shadow-2xs">
+            <Globe className="w-3 h-3 text-[#520000]" />
             <span>From Lahore, Across Borders</span>
           </div>
           <h3 className="text-lg sm:text-xl font-serif font-bold text-[#140202]">
@@ -142,8 +142,8 @@ export default function HeroWorldMap() {
                 }
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
                   isHovered
-                    ? "bg-[#530000] text-white shadow-sm font-bold"
-                    : "bg-white text-[#5A4842] border border-[#D7C3B1] hover:border-[#530000] hover:text-[#530000]"
+                    ? "bg-[#520000] text-white shadow-sm font-bold"
+                    : "bg-white text-[#5A4842] border border-[#D7C3B1] hover:border-[#520000] hover:text-[#520000]"
                 }`}
               >
                 <span>{dest.flag}</span>
@@ -154,12 +154,12 @@ export default function HeroWorldMap() {
         </div>
       </div>
 
-      {/* Map Interactive Canvas: Exact #530000 Background with Light Continents */}
-      <div className="relative w-full bg-[#530000] overflow-hidden select-none">
+      {/* Map Interactive Canvas: Exact #520000 Background with Light Continents */}
+      <div className="relative w-full bg-[#520000] overflow-hidden select-none">
         <svg
           viewBox="0 0 1200 650"
           className="w-full h-auto block"
-          style={{ background: "#530000" }}
+          style={{ background: "#520000" }}
         >
           <defs>
             {/* Coordinate Grid Pattern */}
@@ -178,7 +178,7 @@ export default function HeroWorldMap() {
               />
             </pattern>
 
-            {/* Glowing Flight Arc Gradients on #530000 */}
+            {/* Glowing Flight Arc Gradients on #520000 */}
             <linearGradient id="flightArc" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
               <stop offset="50%" stopColor="#D7C3B1" stopOpacity="0.9" />
@@ -206,7 +206,7 @@ export default function HeroWorldMap() {
           {/* Grid lines background */}
           <rect width="1200" height="650" fill="url(#mapGrid)" />
 
-          {/* Light Landmass Continents on #530000 Background */}
+          {/* Light Landmass Continents on #520000 Background */}
           <path
             d={WORLD_MAP_PATH}
             fill="#EFE5D8"
@@ -257,7 +257,7 @@ export default function HeroWorldMap() {
                 y1={dest.pinY}
                 x2={dest.badgeX}
                 y2={dest.badgeY}
-                stroke="#530000"
+                stroke="#520000"
                 strokeWidth="1.2"
                 strokeDasharray="2 2"
                 strokeOpacity="0.9"
@@ -301,7 +301,7 @@ export default function HeroWorldMap() {
                   cx={dest.pinX}
                   cy={dest.pinY}
                   r={isHovered ? "5.5" : "4.5"}
-                  fill="#530000"
+                  fill="#520000"
                   stroke="#FFFFFF"
                   strokeWidth="2"
                 />
@@ -331,12 +331,12 @@ export default function HeroWorldMap() {
               cy={LAHORE.pinY}
               r="5.5"
               fill="#FFFFFF"
-              stroke="#530000"
+              stroke="#520000"
               strokeWidth="2.5"
             />
           </g>
 
-          {/* Destination Badges (Crisp White Vector Pills with #530000 Text - Zero Overlap) */}
+          {/* Destination Badges (Crisp White Vector Pills with #520000 Text - Zero Overlap) */}
           {DESTINATIONS.map((dest) => {
             const isHovered = activeDestination === dest.id;
             const rx = dest.badgeX - dest.badgeW / 2;
@@ -358,7 +358,7 @@ export default function HeroWorldMap() {
                   height={dest.badgeH}
                   rx={dest.badgeH / 2}
                   fill={isHovered ? "#380000" : "#FFFFFF"}
-                  stroke={isHovered ? "#FFFFFF" : "#530000"}
+                  stroke={isHovered ? "#FFFFFF" : "#520000"}
                   strokeWidth={isHovered ? "1.8" : "1"}
                   className="transition-colors duration-200"
                 />
@@ -368,7 +368,7 @@ export default function HeroWorldMap() {
                   x={dest.badgeX}
                   y={dest.badgeY + 4}
                   textAnchor="middle"
-                  fill={isHovered ? "#FFFFFF" : "#530000"}
+                  fill={isHovered ? "#FFFFFF" : "#520000"}
                   fontSize="11"
                   fontWeight="bold"
                   fontFamily="system-ui, sans-serif"

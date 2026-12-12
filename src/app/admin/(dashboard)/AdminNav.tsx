@@ -26,7 +26,7 @@ export default function AdminNav() {
   }
 
   return (
-    <nav className="w-full sm:w-56 shrink-0 border-b sm:border-b-0 sm:border-r border-[#D7C3B1] bg-white">
+    <nav className="w-full sm:w-56 shrink-0 sm:sticky sm:top-0 sm:h-screen sm:self-start sm:flex sm:flex-col sm:overflow-y-auto border-b sm:border-b-0 sm:border-r border-[#D7C3B1] bg-white">
       <div className="p-5">
         <p className="font-display font-bold text-[#140202]">Axoyl Admin</p>
       </div>

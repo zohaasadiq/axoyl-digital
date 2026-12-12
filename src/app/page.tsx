@@ -39,7 +39,7 @@ export default function Home() {
       <Navbar onOpenQuote={handleOpenQuote} onOpenAudit={handleOpenAudit} />
 
       {/* HeroSection: Identity statement and work filmstrip */}
-      <Hero />
+      <Hero onOpenAudit={handleOpenAudit} />
 
       {/* Section 3: Stats ledger */}
       <NumbersStrip />

@@ -34,12 +34,12 @@ export function AuditCalloutCard({ onOpenAudit }: AuditCalloutProps) {
             placeholder="@yourbrand or website"
             value={auditHandle}
             onChange={(e) => setAuditHandle(e.target.value)}
-            className="w-full sm:w-80 bg-[#FAF6F0] border border-[#D7C3B1] px-5 py-3 text-xs sm:text-sm text-[#140202] placeholder-[#5A4842]/60 focus:outline-none focus:border-[#530000]"
+            className="w-full sm:w-80 bg-[#FAF6F0] border border-[#D7C3B1] px-5 py-3 text-xs sm:text-sm text-[#140202] placeholder-[#5A4842]/60 focus:outline-none focus:border-[#520000]"
           />
           <button
             type="button"
             onClick={onOpenAudit}
-            className="w-full sm:w-auto px-7 py-3 bg-[#530000] hover:bg-[#380000] text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 shrink-0"
+            className="w-full sm:w-auto px-7 py-3 bg-[#520000] hover:bg-[#380000] text-white text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-2 shrink-0"
           >
             <span>Get my free audit</span>
             <ArrowRight className="w-3.5 h-3.5" />
